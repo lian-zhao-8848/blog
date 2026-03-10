@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>HTML基本知识 | 翔翔上的牙印</title><meta name="author" content="lianzhao"><meta name="copyright" content="lianzhao"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="排版标签：段落标签p是一个文本级标签，p里面只能放文字、图片、表单元素。 其中表单元素：input框，button按钮，selecte下拉菜单等  但是p标签里面可以包含a标签  水平线标签div和span标签 其中div标签独占一行   div是容器级标签，div盒子嘛，块级block span是文本级标签，和p一样也是只能放文字、图片、表单元素，行内inline  这俩的区别就div啥都能写，">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HTML基本知识">
+<meta property="og:url" content="http://39.96.115.101/2026/02/02/HTML%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86/index.html">
+<meta property="og:site_name" content="翔翔上的牙印">
+<meta property="og:description" content="排版标签：段落标签p是一个文本级标签，p里面只能放文字、图片、表单元素。 其中表单元素：input框，button按钮，selecte下拉菜单等  但是p标签里面可以包含a标签  水平线标签div和span标签 其中div标签独占一行   div是容器级标签，div盒子嘛，块级block span是文本级标签，和p一样也是只能放文字、图片、表单元素，行内inline  这俩的区别就div啥都能写，">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://39.96.115.101/img/head.jpg">
+<meta property="article:published_time" content="2026-02-02T13:39:04.000Z">
+<meta property="article:modified_time" content="2026-02-12T10:53:21.826Z">
+<meta property="article:author" content="lianzhao">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://39.96.115.101/img/head.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HTML基本知识",
+  "url": "http://39.96.115.101/2026/02/02/HTML%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86/",
+  "image": "http://39.96.115.101/img/head.jpg",
+  "datePublished": "2026-02-02T13:39:04.000Z",
+  "dateModified": "2026-02-12T10:53:21.826Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "lianzhao",
+      "url": "http://39.96.115.101"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/head.jpg"><link rel="canonical" href="http://39.96.115.101/2026/02/02/HTML%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'HTML基本知识',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/head.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">8</div></a><a href="/tags/"><div class="headline">介绍</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">翔翔上的牙印</span></a><a class="nav-page-title" href="/"><span class="site-name">HTML基本知识</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">HTML基本知识</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-02-02T13:39:04.000Z" title="发表于 2026-02-02 21:39:04">2026-02-02</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-02-12T10:53:21.826Z" title="更新于 2026-02-12 18:53:21">2026-02-12</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="排版标签："><a href="#排版标签：" class="headerlink" title="排版标签："></a>排版标签：</h2><h3 id="段落标签"><a href="#段落标签" class="headerlink" title="段落标签"></a>段落标签<p></h3><p>p是一个文本级标签，p里面只能放文字、图片、表单元素。</p>
+<p>其中表单元素：input框，button按钮，selecte下拉菜单等</p>
+<blockquote>
+<p>但是p标签里面可以包含a标签<br><img src="https://cdn.jsdelivr.net/gh/lian-zhao-8848/image/img/20260203105125.png" alt="20260203105125"></p>
+</blockquote>
+<h3 id="水平线标签"><a href="#水平线标签" class="headerlink" title="水平线标签"></a>水平线标签<hr/></h3><h3 id="div和span标签"><a href="#div和span标签" class="headerlink" title="div和span标签"></a>div和span标签</h3><blockquote>
+<p>其中div标签独占一行</p>
+</blockquote>
+<p><img src="https://cdn.jsdelivr.net/gh/lian-zhao-8848/image/img/20260203105148.png" alt="20260203105148"></p>
+<p>div是容器级标签，div盒子嘛，块级block</p>
+<p>span是文本级标签，和p一样也是只能放文字、图片、表单元素，行内inline</p>
+<blockquote>
+<p>这俩的区别就div啥都能写，span是有限制的，如上。</p>
+</blockquote>
+<h3 id="a标签"><a href="#a标签" class="headerlink" title="a标签"></a>a标签</h3><blockquote>
+<p>虽然说是a标签是文本级标签，但是也可以包含div盒子，让整个区域都变成可点击的。</p>
+</blockquote>
+<h4 id="锚链接"><a href="#锚链接" class="headerlink" title="锚链接"></a>锚链接</h4><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">a</span> <span class="attr">href</span>=<span class="string">&quot;&quot;</span> <span class="attr">name</span>=<span class="string">&quot;自己取名字&quot;</span>&gt;</span><span class="tag">&lt;/<span class="name">a</span>&gt;</span></span><br><span class="line">//使用这种方式可以实现底部返回的效果</span><br><span class="line"><span class="tag">&lt;<span class="name">a</span> <span class="attr">href</span>=<span class="string">&quot;#自己取名字&quot;</span>&gt;</span><span class="tag">&lt;/<span class="name">a</span>&gt;</span>//#符号一定要写</span><br></pre></td></tr></table></figure>
+
+<h4 id="title属性：鼠标悬停会显示对应的文字"><a href="#title属性：鼠标悬停会显示对应的文字" class="headerlink" title="title属性：鼠标悬停会显示对应的文字"></a>title属性：鼠标悬停会显示对应的文字</h4><p><img src="https://cdn.jsdelivr.net/gh/lian-zhao-8848/image/img/20260203105217.png" alt="20260203105217"></p>
+<h3 id="图片标签img："><a href="#图片标签img：" class="headerlink" title="图片标签img："></a>图片标签img：</h3><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">img</span> <span class="attr">src</span>=<span class="string">&quot;图片的URL&quot;</span> /&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p>图片相对路径:</p>
+<p>.&#x2F;和..&#x2F;分别表示当前目录和上一级目录</p>
+<blockquote>
+<p>如果记不清的话，就两个都试一遍，html不支持和vue一样的@任意跳转</p>
+</blockquote>
+<h3 id="ul嵌套li的无序标签"><a href="#ul嵌套li的无序标签" class="headerlink" title="ul嵌套li的无序标签"></a>ul嵌套li的无序标签</h3><blockquote>
+<p>其中对于原点无序标签的样式可以这样设置：</p>
+</blockquote>
+<p><img src="https://cdn.jsdelivr.net/gh/lian-zhao-8848/image/img/20260203105240.png" alt="20260203105240"></p>
+<p>对于li：是一个容器级标签什么都可以放</p>
+<h3 id="定义列表"><a href="#定义列表" class="headerlink" title="定义列表&lt;dl&gt;"></a>定义列表<code>&lt;dl&gt;</code></h3><p><img src="https://cdn.jsdelivr.net/gh/lian-zhao-8848/image/img/20260203105300.png" alt="20260203105300"></p>
+<blockquote>
+<p>dd是描述dt的，t是title，d是description</p>
+</blockquote>
+<h3 id="table标签单元格："><a href="#table标签单元格：" class="headerlink" title="table标签单元格："></a>table标签单元格：</h3><blockquote>
+<p>其中<tr>表示行，<td>表示表单单元格</p>
+</blockquote>
+<blockquote>
+<p>单元格的合并</p>
+</blockquote>
+<p><img src="https://cdn.jsdelivr.net/gh/lian-zhao-8848/image/img/20260203105316.png" alt="20260203105316"></p>
+<h3 id="：输入标签（文本框）"><a href="#：输入标签（文本框）" class="headerlink" title="&lt;input&gt;：输入标签（文本框）"></a><code>&lt;input&gt;</code>：输入标签（文本框）</h3><ul>
+<li>属性可以是：</li>
+</ul>
+<ol>
+<li>password密码类型（最常用）</li>
+<li>radio单选按钮</li>
+<li>checkbox多选按钮</li>
+<li>checked是默认选中状态</li>
+<li>submit默认value为提交</li>
+<li>reset是重置按钮</li>
+</ol>
+<h3 id="标签里面的每一项用表示"><a href="#标签里面的每一项用表示" class="headerlink" title="&lt;select&gt;标签里面的每一项用&lt;option&gt;表示"></a><code>&lt;select&gt;</code>标签里面的每一项用<code>&lt;option&gt;</code>表示</h3><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">select</span> <span class="attr">size</span>=<span class="string">&quot;3&quot;</span>&gt;</span></span><br><span class="line">//里面不能直接写元素</span><br><span class="line">  <span class="tag">&lt;<span class="name">option</span> <span class="attr">value</span>=<span class="string">&quot;432&quot;</span>&gt;</span>4<span class="tag">&lt;/<span class="name">option</span>&gt;</span>  这里面value值是给后端看的，而标签里面的值，这里面就是4，是页面真实现实的数据</span><br><span class="line"><span class="tag">&lt;/<span class="name">select</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="label标签"><a href="#label标签" class="headerlink" title="label标签"></a>label标签</h3><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;radio&quot;</span> <span class="attr">name</span>=<span class="string">&quot;sex&quot;</span> <span class="attr">id</span>=<span class="string">&quot;nan&quot;</span> /&gt;</span> <span class="tag">&lt;<span class="name">label</span> <span class="attr">for</span>=<span class="string">&quot;nan&quot;</span>&gt;</span>男<span class="tag">&lt;/<span class="name">label</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;radio&quot;</span> <span class="attr">name</span>=<span class="string">&quot;sex&quot;</span> <span class="attr">id</span>=<span class="string">&quot;nv&quot;</span>  /&gt;</span> <span class="tag">&lt;<span class="name">label</span> <span class="attr">for</span>=<span class="string">&quot;nv&quot;</span>&gt;</span>女<span class="tag">&lt;/<span class="name">label</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="H5中新增标签："><a href="#H5中新增标签：" class="headerlink" title="H5中新增标签："></a>H5中新增标签：</h3><ul>
+<li><code>&lt;section&gt;</code> 表示区块</li>
+<li><code>&lt;article&gt;</code> 表示文章。如文章、评论、帖子、博客</li>
+<li><code>&lt;header&gt;</code> 表示页眉</li>
+<li><code>&lt;footer&gt;</code> 表示页脚</li>
+<li><code>&lt;nav&gt;</code> 表示导航</li>
+<li><code>&lt;aside&gt;</code> 表示侧边栏。如文章的侧栏</li>
+<li><code>&lt;figure&gt;</code> 表示媒介内容分组。</li>
+</ul>
+<blockquote>
+<p>对于这几个属性，之前都是添加class类名，然后通过.header属性进行访问的，但是对于这些属性，可以在使用的同时添加class属性或者是id属性，进行灵活控制</p>
+</blockquote>
+<h4 id="em斜体标签"><a href="#em斜体标签" class="headerlink" title="em斜体标签"></a>em斜体标签</h4><h2 id="其他："><a href="#其他：" class="headerlink" title="其他："></a>其他：</h2><h3 id="数据列表："><a href="#数据列表：" class="headerlink" title="&lt;datalist&gt; 数据列表："></a><code>&lt;datalist&gt;</code> 数据列表：</h3><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;text&quot;</span> <span class="attr">list</span>=<span class="string">&quot;myData&quot;</span>&gt;</span></span><br><span class="line"></span><br><span class="line"><span class="tag">&lt;<span class="name">datalist</span> <span class="attr">id</span>=<span class="string">&quot;myData&quot;</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">option</span>&gt;</span>本科<span class="tag">&lt;/<span class="name">option</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">option</span>&gt;</span>研究生<span class="tag">&lt;/<span class="name">option</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">option</span>&gt;</span>不明<span class="tag">&lt;/<span class="name">option</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">datalist</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="表单属性"><a href="#表单属性" class="headerlink" title="表单属性"></a>表单属性</h3><ul>
+<li><code>placeholder</code> 占位符（提示文字）（这种背景效果）</li>
+</ul>
+<p><img src="https://cdn.jsdelivr.net/gh/lian-zhao-8848/image/img/20260203105345.png" alt="20260203105345"></p>
+<ul>
+<li><code>autofocus</code> 自动获取焦点</li>
+</ul>
+<blockquote>
+<p>进入界面自动聚焦某个框</p>
+</blockquote>
+<ul>
+<li><code>multiple</code> 文件上传多选或多个邮箱地址  如果不加的话，每次只能上传一个图片或者文件</li>
+</ul>
+<h3 id="自定义属性：data"><a href="#自定义属性：data" class="headerlink" title="自定义属性：data-"></a>自定义属性：data-</h3><p><img src="https://cdn.jsdelivr.net/gh/lian-zhao-8848/image/img/20260203105401.png" alt="20260203105401"></p>
+<p> 在 JS 中访问时，不需要写 <code>data-</code> 前缀。如果是 <code>data-product-name</code>，在 JS 中会自动转为驼峰命名 <code>dataset.productName</code></p>
+<h3 id="拖拽元素："><a href="#拖拽元素：" class="headerlink" title="拖拽元素："></a>拖拽元素：</h3><p>首先要给元素绑定：draggable&#x3D;”true”属性</p>
+<h4 id="拖拽元素的事件监听：（应用于拖拽元素）"><a href="#拖拽元素的事件监听：（应用于拖拽元素）" class="headerlink" title="拖拽元素的事件监听：（应用于拖拽元素）"></a>拖拽元素的事件监听：（应用于拖拽元素）</h4><ul>
+<li><code>ondragstart</code>当拖拽开始时调用</li>
+<li><code>ondragleave</code> 当鼠标离开拖拽元素时调用</li>
+<li><code>ondragend</code> 当拖拽结束时调用</li>
+<li><code>ondrag</code> 整个拖拽过程都会调用</li>
+</ul>
+<h4 id="目标元素的事件监听：（应用于目标元素）"><a href="#目标元素的事件监听：（应用于目标元素）" class="headerlink" title="目标元素的事件监听：（应用于目标元素）"></a>目标元素的事件监听：（应用于目标元素）</h4><ul>
+<li><code>ondragenter</code> 当拖拽元素进入时调用</li>
+<li><code>ondragover</code> 当拖拽元素停留在目标元素上时，就会连续一直触发（不管拖拽元素此时是移动还是不动的状态）</li>
+<li><code>ondrop</code> 当在目标元素上松开鼠标时调用</li>
+<li><code>ondragleave</code> 当鼠标离开目标元素时调用</li>
+</ul>
+<p><strong>必须在</strong> <code>dragover</code> 事件中调用 <code>e.preventDefault()</code>阻止默认行为才可以。++</p>
+<hr>
+<div class="note blue icon-padding flat"><i class="note-icon fas fa-link"></i><p><strong>参考资料</strong></p>
+<ul>
+<li>qianguyihao:  <a target="_blank" rel="noopener" href="https://github.com/qianguyihao">https://github.com/qianguyihao</a></li>
+<li>Web 教程:  <a target="_blank" rel="noopener" href="https://github.com/qianguyihao/Web">https://github.com/qianguyihao/Web</a></li>
+</ul>
+</div>
+
+
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="http://39.96.115.101">lianzhao</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://39.96.115.101/2026/02/02/HTML%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86/">http://39.96.115.101/2026/02/02/HTML%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="http://39.96.115.101" target="_blank">翔翔上的牙印</a>！</span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="/img/head.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/02/12/css%E5%9F%BA%E7%A1%80/" title="css基础"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">css基础</div></div><div class="info-2"><div class="info-item-1">css单位 css单位是必须要写的，因为它没有默认单位。  相对单位：px：最常用 em：印刷单位相当于12个点,一般都是首行缩进使用em,无论字号怎么变,都使用的是2em,缩进两个字符  其中  123456789&lt;div class=&quot;parent&quot; style=&quot;font-size: 20px;&quot;&gt;  我是父盒子 (20px)  &lt;div class=&quot;child&quot; style=&quot;font-size: 1.5em;&quot;&gt;    我是子盒子 (1.5 * 20 = 30px)    &lt;div class=&quot;grandchild&quot; style=&quot;font-size: 2em;&quot;&gt;      我是孙子盒子 (2 * 30 = 60px)    &lt;/div&gt;  &lt;/div&gt;&lt;/div&gt;   %：百分比，相对周围的文字的大小  font字体属性：12345678p&#123;  font-size...</div></div></div></a><a class="pagination-related" href="/2026/02/02/%E5%8D%81%E5%A4%A7%E6%8E%92%E5%BA%8F/" title="十大排序"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">十大排序</div></div><div class="info-2"><div class="info-item-1">冒泡排序： 对于一个数组，用双重for循环，依次将最大的排序到数组末尾，每次循环遍历依次减小。 第一重for循环，是为了对于第二重for循环里面的值进行限定范围，即就是每次循环之后吧最大的放到最右边，那么我第二次循环就可以少循环一次 在循环交换的时候，是对于第二重循环里面交换即就是arr[j+1]和arr[j]交换  选择排序： 一个数组，找出最小的元素，将其依次放在数组中。注意要定义临时下标p，便于按序对于数组的位置进行存储。 其实我第二个for循环的目的就是为了找到最小值对应的索引然后存起来，和我的第一个值进行交换。  插入排序： 一个数组，从1索引位置开始，如果发现prev的数字比curr数字大，就用prev的数字把当前的数字给补充上，而我的curr数字被临时指针存储了，也就意味着我找到合适位置，我会将其插入到数组中，也就解释了插入排序。 在每次循环遍历完成之后，我的prev指针要后移，prev–,随后进行插入值的操作。 同时要注意需要使用临时变量记录当时的arr[i]否则的话，前一项将其覆盖掉了，此数据会永久丢失。  希尔排序： 要注意初始增量，也就是说：对于一个偶数的数...</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/head.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">lianzhao</div><div class="author-info-description">个人笔记</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">8</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/lian-zhao-8848"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%92%E7%89%88%E6%A0%87%E7%AD%BE%EF%BC%9A"><span class="toc-number">1.</span> <span class="toc-text">排版标签：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AE%B5%E8%90%BD%E6%A0%87%E7%AD%BE"><span class="toc-number">1.1.</span> <span class="toc-text">段落标签</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B0%B4%E5%B9%B3%E7%BA%BF%E6%A0%87%E7%AD%BE"><span class="toc-number">1.2.</span> <span class="toc-text">水平线标签</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#div%E5%92%8Cspan%E6%A0%87%E7%AD%BE"><span class="toc-number">1.3.</span> <span class="toc-text">div和span标签</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#a%E6%A0%87%E7%AD%BE"><span class="toc-number">1.4.</span> <span class="toc-text">a标签</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%94%9A%E9%93%BE%E6%8E%A5"><span class="toc-number">1.4.1.</span> <span class="toc-text">锚链接</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#title%E5%B1%9E%E6%80%A7%EF%BC%9A%E9%BC%A0%E6%A0%87%E6%82%AC%E5%81%9C%E4%BC%9A%E6%98%BE%E7%A4%BA%E5%AF%B9%E5%BA%94%E7%9A%84%E6%96%87%E5%AD%97"><span class="toc-number">1.4.2.</span> <span class="toc-text">title属性：鼠标悬停会显示对应的文字</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9B%BE%E7%89%87%E6%A0%87%E7%AD%BEimg%EF%BC%9A"><span class="toc-number">1.5.</span> <span class="toc-text">图片标签img：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#ul%E5%B5%8C%E5%A5%97li%E7%9A%84%E6%97%A0%E5%BA%8F%E6%A0%87%E7%AD%BE"><span class="toc-number">1.6.</span> <span class="toc-text">ul嵌套li的无序标签</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%9A%E4%B9%89%E5%88%97%E8%A1%A8"><span class="toc-number">1.7.</span> <span class="toc-text">定义列表&lt;dl&gt;</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#table%E6%A0%87%E7%AD%BE%E5%8D%95%E5%85%83%E6%A0%BC%EF%BC%9A"><span class="toc-number">1.8.</span> <span class="toc-text">table标签单元格：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%EF%BC%9A%E8%BE%93%E5%85%A5%E6%A0%87%E7%AD%BE%EF%BC%88%E6%96%87%E6%9C%AC%E6%A1%86%EF%BC%89"><span class="toc-number">1.9.</span> <span class="toc-text">&lt;input&gt;：输入标签（文本框）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%87%E7%AD%BE%E9%87%8C%E9%9D%A2%E7%9A%84%E6%AF%8F%E4%B8%80%E9%A1%B9%E7%94%A8%E8%A1%A8%E7%A4%BA"><span class="toc-number">1.10.</span> <span class="toc-text">&lt;select&gt;标签里面的每一项用&lt;option&gt;表示</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#label%E6%A0%87%E7%AD%BE"><span class="toc-number">1.11.</span> <span class="toc-text">label标签</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#H5%E4%B8%AD%E6%96%B0%E5%A2%9E%E6%A0%87%E7%AD%BE%EF%BC%9A"><span class="toc-number">1.12.</span> <span class="toc-text">H5中新增标签：</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#em%E6%96%9C%E4%BD%93%E6%A0%87%E7%AD%BE"><span class="toc-number">1.12.1.</span> <span class="toc-text">em斜体标签</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B6%E4%BB%96%EF%BC%9A"><span class="toc-number">2.</span> <span class="toc-text">其他：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E5%88%97%E8%A1%A8%EF%BC%9A"><span class="toc-number">2.1.</span> <span class="toc-text">&lt;datalist&gt; 数据列表：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A1%A8%E5%8D%95%E5%B1%9E%E6%80%A7"><span class="toc-number">2.2.</span> <span class="toc-text">表单属性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E5%B1%9E%E6%80%A7%EF%BC%9Adata"><span class="toc-number">2.3.</span> <span class="toc-text">自定义属性：data-</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8B%96%E6%8B%BD%E5%85%83%E7%B4%A0%EF%BC%9A"><span class="toc-number">2.4.</span> <span class="toc-text">拖拽元素：</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%8B%96%E6%8B%BD%E5%85%83%E7%B4%A0%E7%9A%84%E4%BA%8B%E4%BB%B6%E7%9B%91%E5%90%AC%EF%BC%9A%EF%BC%88%E5%BA%94%E7%94%A8%E4%BA%8E%E6%8B%96%E6%8B%BD%E5%85%83%E7%B4%A0%EF%BC%89"><span class="toc-number">2.4.1.</span> <span class="toc-text">拖拽元素的事件监听：（应用于拖拽元素）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%9B%AE%E6%A0%87%E5%85%83%E7%B4%A0%E7%9A%84%E4%BA%8B%E4%BB%B6%E7%9B%91%E5%90%AC%EF%BC%9A%EF%BC%88%E5%BA%94%E7%94%A8%E4%BA%8E%E7%9B%AE%E6%A0%87%E5%85%83%E7%B4%A0%EF%BC%89"><span class="toc-number">2.4.2.</span> <span class="toc-text">目标元素的事件监听：（应用于目标元素）</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/%E5%B0%8F%E5%85%94%E9%B2%9C%E7%94%B5%E5%95%86/" title="小兔鲜电商">小兔鲜电商</a><time datetime="2026-02-12T11:12:17.000Z" title="发表于 2026-02-12 19:12:17">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/vue2-3/" title="vue2/3">vue2/3</a><time datetime="2026-02-12T11:10:46.000Z" title="发表于 2026-02-12 19:10:46">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/js/" title="js">js</a><time datetime="2026-02-12T11:07:14.000Z" title="发表于 2026-02-12 19:07:14">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/css%E8%BF%9B%E9%98%B6/" title="css基础">css基础</a><time datetime="2026-02-12T11:05:38.000Z" title="发表于 2026-02-12 19:05:38">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/css%E5%9F%BA%E7%A1%80/" title="css基础">css基础</a><time datetime="2026-02-12T10:09:53.000Z" title="发表于 2026-02-12 18:09:53">2026-02-12</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By lianzhao</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>翔翔上的牙印 - 谁能给我100万</title><meta name="author" content="lianzhao"><meta name="copyright" content="lianzhao"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="个人笔记">
+<meta property="og:type" content="website">
+<meta property="og:title" content="翔翔上的牙印">
+<meta property="og:url" content="http://39.96.115.101/index.html">
+<meta property="og:site_name" content="翔翔上的牙印">
+<meta property="og:description" content="个人笔记">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://39.96.115.101/img/head.jpg">
+<meta property="article:author" content="lianzhao">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://39.96.115.101/img/head.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "翔翔上的牙印",
+  "alternateName": [
+    "谁能给我100万",
+    "39.96.115.101"
+  ],
+  "url": "http://39.96.115.101/"
+}</script><link rel="shortcut icon" href="/img/head.jpg"><link rel="canonical" href="http://39.96.115.101/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '翔翔上的牙印',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'home'
+}</script><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/head.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">8</div></a><a href="/tags/"><div class="headline">介绍</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page" id="page-header" style="background-image: url(/img/banner.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">翔翔上的牙印</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="site-info"><h1 id="site-title">翔翔上的牙印</h1></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/02/12/%E5%B0%8F%E5%85%94%E9%B2%9C%E7%94%B5%E5%95%86/" title="小兔鲜电商">小兔鲜电商</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-02-12T11:12:17.000Z" title="发表于 2026-02-12 19:12:17">2026-02-12</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span></div><div class="content">ref可以接收简单数据类型和对象数据类型 而reactive只能接收对象数据类型  二者返回的都是一个响应式的数据对象，就是数据和页面进行绑定，同步变换的一个对象  插槽：#default其实就是v-slot:default的缩写 小练习： 渲染功能：声明一个响应式数据列表，定义一个函数，然后在用生命周期钩子，在挂载完成(onmounted)的时候，就是onmounted()里面调用我自定义的函数，实现从后端返回数据与我自己定义的响应式数据列表进行的替换。   其中，v-bind进行数据的渲染，标签里面的prop进行数据key的一一对应，   给删除按键绑定点击监听事件，拿到要删除的id，使用axios调用接口进行数据删除，随后使用渲染功能将删除后的页面重新渲染到页面上。 编辑功能：首先模板引用让父与子进行组件之间的联系，插槽可以拿出我渲染对象时的每一个具体对象。然后对于子组件进行逻辑的书写，定义一个ref响应式数据,规范好数据的格式，将这个方法defineExpose暴露出去，父亲可以使用，对子集的确认绑定update更新，逻辑为调用axios接口更改数据，关闭弹框，列表的重新...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/02/12/vue2-3/" title="vue2/3">vue2/3</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-02-12T11:10:46.000Z" title="发表于 2026-02-12 19:10:46">2026-02-12</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span></div><div class="content">Vue中有两种数据绑定： 单向数据绑定:数据只能从data流向页面，（即就是在Vue调试工具进行操作，页面的内容会改变 双向数据绑定:v-model 双向数据绑定只能用于表单数据元素上面（input,select）    基本指令：条件渲染  v-if v-else：指的是对于两个表单，把所有情况分为两种，显示一种。  列表渲染  v-for：条件渲染 v-for&#x3D;”(item,index) in list” :key&#x3D;’item.id’  :key &#x3D; “item.id”的作用是：唯一标识符，对于DOM元素每次不是重新渲染，而是尽可能地复用。（如果没有id属性的话，:key&#x3D;”index”）  v-model可以同步获取表单元素，例如表单的选中与否，都可以通过这个属性与之绑定。(双向绑定)   他有三个属性：   lazy：只有失去焦点或者是回车键才会触发  1&lt;input v-model.lazy=&quot;msg&quot;&gt;   number：将字符串转换为有效数字 trim输入首尾空格进行过滤（去掉首位空格，邮箱手机...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/02/12/js/" title="js">js</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-02-12T11:07:14.000Z" title="发表于 2026-02-12 19:07:14">2026-02-12</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span></div><div class="content">基本要求：window.onload：先加载，最后执行： 浏览器默认是从上往下执行代码的  因为我的js代码一般都要写到最后，script写在body的最后面，但是我想写在head的话，我就需要使用window.onload给他包裹起来，当所有的加载都完毕的时候，执行包裹的代码。  这个和vue3中的生命周期钩子，onMounted类似，都是加载完成后在进行。  对于弹窗：12console.log()//用于调试alert()//用于浏览器弹框  网页内容输入:document.write() 常量和变量：ES6新增：const和let，其中const为常量，let为变量 而在之前还有var，现在不用了。  可以先使用在声明，存在变量提升，仅仅是不用声明了，但是依旧是没有赋值的，此时打印仍为undefined，只是不报错罢了。 没有块级作用域，要么是全局要么是整个函数（不会被if、for{}给包起来）  对于const、let，同时变量声明是有顺序的，后面的值会把前面的给覆盖掉。  对于const为常量的理解：不可变的是指针内存地址，而不是对象内部的数据  例如const ar...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/02/12/css%E8%BF%9B%E9%98%B6/" title="css基础">css基础</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-02-12T11:05:38.000Z" title="发表于 2026-02-12 19:05:38">2026-02-12</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span></div><div class="content">clip-path 属性的作用是：定义一个剪裁区域，只有在这个区域内的内容才会被显示，区域外的部分都会被“剪掉”变成透明。1234567.triangle &#123;      width: 200px;      height: 200px;      background: red;      /* 三个点：顶部中点(50% 0%)，右下角(100% 100%)，左下角(0% 100%) */      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);    &#125;  如图：   这个属性感觉不用记住 https://bennettfeely.com/clippy/访问这个网站，自己拖动出自己想要的图形，下方会自动生成代码，复制就行。  css布局属性：（1）display 确定元素的显示类型：  常见的块级元素：div h1 p ul li 常见的行内元素：span a b i  等标签是行内块标签，既能设置设置宽高，也能在一行排列，不独占一行。   block：块级元素。&#x2F;&#x2F;可以设置宽高，如果没有设...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/02/12/css%E5%9F%BA%E7%A1%80/" title="css基础">css基础</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-02-12T10:09:53.000Z" title="发表于 2026-02-12 18:09:53">2026-02-12</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span></div><div class="content">css单位 css单位是必须要写的，因为它没有默认单位。  相对单位：px：最常用 em：印刷单位相当于12个点,一般都是首行缩进使用em,无论字号怎么变,都使用的是2em,缩进两个字符  其中  123456789&lt;div class=&quot;parent&quot; style=&quot;font-size: 20px;&quot;&gt;  我是父盒子 (20px)  &lt;div class=&quot;child&quot; style=&quot;font-size: 1.5em;&quot;&gt;    我是子盒子 (1.5 * 20 = 30px)    &lt;div class=&quot;grandchild&quot; style=&quot;font-size: 2em;&quot;&gt;      我是孙子盒子 (2 * 30 = 60px)    &lt;/div&gt;  &lt;/div&gt;&lt;/div&gt;   %：百分比，相对周围的文字的大小  font字体属性：12345678p&#123;  font-size...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/02/02/HTML%E5%9F%BA%E6%9C%AC%E7%9F%A5%E8%AF%86/" title="HTML基本知识">HTML基本知识</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-02-02T13:39:04.000Z" title="发表于 2026-02-02 21:39:04">2026-02-02</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span></div><div class="content">排版标签：段落标签p是一个文本级标签，p里面只能放文字、图片、表单元素。 其中表单元素：input框，button按钮，selecte下拉菜单等  但是p标签里面可以包含a标签  水平线标签div和span标签 其中div标签独占一行   div是容器级标签，div盒子嘛，块级block span是文本级标签，和p一样也是只能放文字、图片、表单元素，行内inline  这俩的区别就div啥都能写，span是有限制的，如上。  a标签 虽然说是a标签是文本级标签，但是也可以包含div盒子，让整个区域都变成可点击的。  锚链接123&lt;a href=&quot;&quot; name=&quot;自己取名字&quot;&gt;&lt;/a&gt;//使用这种方式可以实现底部返回的效果&lt;a href=&quot;#自己取名字&quot;&gt;&lt;/a&gt;//#符号一定要写  title属性：鼠标悬停会显示对应的文字 图片标签img：1&lt;img src=&quot;图片的URL&quot; /&gt;  图片相对路径: .&#x2F;和..&#x2F;分别表示当...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/02/02/%E5%8D%81%E5%A4%A7%E6%8E%92%E5%BA%8F/" title="十大排序">十大排序</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-02-02T03:49:04.000Z" title="发表于 2026-02-02 11:49:04">2026-02-02</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/categories/%E7%AE%97%E6%B3%95/">算法</a></span></div><div class="content">冒泡排序： 对于一个数组，用双重for循环，依次将最大的排序到数组末尾，每次循环遍历依次减小。 第一重for循环，是为了对于第二重for循环里面的值进行限定范围，即就是每次循环之后吧最大的放到最右边，那么我第二次循环就可以少循环一次 在循环交换的时候，是对于第二重循环里面交换即就是arr[j+1]和arr[j]交换  选择排序： 一个数组，找出最小的元素，将其依次放在数组中。注意要定义临时下标p，便于按序对于数组的位置进行存储。 其实我第二个for循环的目的就是为了找到最小值对应的索引然后存起来，和我的第一个值进行交换。  插入排序： 一个数组，从1索引位置开始，如果发现prev的数字比curr数字大，就用prev的数字把当前的数字给补充上，而我的curr数字被临时指针存储了，也就意味着我找到合适位置，我会将其插入到数组中，也就解释了插入排序。 在每次循环遍历完成之后，我的prev指针要后移，prev–,随后进行插入值的操作。 同时要注意需要使用临时变量记录当时的arr[i]否则的话，前一项将其覆盖掉了，此数据会永久丢失。  希尔排序： 要注意初始增量，也就是说：对于一个偶数的数...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2026/02/01/Start/" title="start">start</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2026-02-01T06:44:08.000Z" title="发表于 2026-02-01 14:44:08">2026-02-01</time></span></div><div class="content">我的文档开始了，第一篇。我的本地配置搞好了。 </div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/head.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">lianzhao</div><div class="author-info-description">个人笔记</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">8</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/lian-zhao-8848"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/%E5%B0%8F%E5%85%94%E9%B2%9C%E7%94%B5%E5%95%86/" title="小兔鲜电商">小兔鲜电商</a><time datetime="2026-02-12T11:12:17.000Z" title="发表于 2026-02-12 19:12:17">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/vue2-3/" title="vue2/3">vue2/3</a><time datetime="2026-02-12T11:10:46.000Z" title="发表于 2026-02-12 19:10:46">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/js/" title="js">js</a><time datetime="2026-02-12T11:07:14.000Z" title="发表于 2026-02-12 19:07:14">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/css%E8%BF%9B%E9%98%B6/" title="css基础">css基础</a><time datetime="2026-02-12T11:05:38.000Z" title="发表于 2026-02-12 19:05:38">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/css%E5%9F%BA%E7%A1%80/" title="css基础">css基础</a><time datetime="2026-02-12T10:09:53.000Z" title="发表于 2026-02-12 18:09:53">2026-02-12</time></div></div></div></div><div class="card-widget card-archives">
+    <div class="item-headline">
+      <i class="fas fa-archive"></i>
+      <span>归档</span>
+      
+    </div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/02/">
+            <span class="card-archive-list-date">
+              二月 2026
+            </span>
+            <span class="card-archive-list-count">8</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By lianzhao</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

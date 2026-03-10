@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>小兔鲜电商 | 翔翔上的牙印</title><meta name="author" content="lianzhao"><meta name="copyright" content="lianzhao"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="ref可以接收简单数据类型和对象数据类型 而reactive只能接收对象数据类型  二者返回的都是一个响应式的数据对象，就是数据和页面进行绑定，同步变换的一个对象  插槽：#default其实就是v-slot:default的缩写 小练习： 渲染功能：声明一个响应式数据列表，定义一个函数，然后在用生命周期钩子，在挂载完成(onmounted)的时候，就是onmounted()里面调用我自定义的函数">
+<meta property="og:type" content="article">
+<meta property="og:title" content="小兔鲜电商">
+<meta property="og:url" content="http://39.96.115.101/2026/02/12/%E5%B0%8F%E5%85%94%E9%B2%9C%E7%94%B5%E5%95%86/index.html">
+<meta property="og:site_name" content="翔翔上的牙印">
+<meta property="og:description" content="ref可以接收简单数据类型和对象数据类型 而reactive只能接收对象数据类型  二者返回的都是一个响应式的数据对象，就是数据和页面进行绑定，同步变换的一个对象  插槽：#default其实就是v-slot:default的缩写 小练习： 渲染功能：声明一个响应式数据列表，定义一个函数，然后在用生命周期钩子，在挂载完成(onmounted)的时候，就是onmounted()里面调用我自定义的函数">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://39.96.115.101/img/head.jpg">
+<meta property="article:published_time" content="2026-02-12T11:12:17.000Z">
+<meta property="article:modified_time" content="2026-02-12T11:13:40.120Z">
+<meta property="article:author" content="lianzhao">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://39.96.115.101/img/head.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "小兔鲜电商",
+  "url": "http://39.96.115.101/2026/02/12/%E5%B0%8F%E5%85%94%E9%B2%9C%E7%94%B5%E5%95%86/",
+  "image": "http://39.96.115.101/img/head.jpg",
+  "datePublished": "2026-02-12T11:12:17.000Z",
+  "dateModified": "2026-02-12T11:13:40.120Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "lianzhao",
+      "url": "http://39.96.115.101"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/head.jpg"><link rel="canonical" href="http://39.96.115.101/2026/02/12/%E5%B0%8F%E5%85%94%E9%B2%9C%E7%94%B5%E5%95%86/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '小兔鲜电商',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/head.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">8</div></a><a href="/tags/"><div class="headline">介绍</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">翔翔上的牙印</span></a><a class="nav-page-title" href="/"><span class="site-name">小兔鲜电商</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">小兔鲜电商</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-02-12T11:12:17.000Z" title="发表于 2026-02-12 19:12:17">2026-02-12</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-02-12T11:13:40.120Z" title="更新于 2026-02-12 19:13:40">2026-02-12</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>ref可以接收简单数据类型和对象数据类型</p>
+<p>而reactive只能接收对象数据类型</p>
+<blockquote>
+<p>二者返回的都是一个响应式的数据对象，就是数据和页面进行绑定，同步变换的一个对象</p>
+</blockquote>
+<h2 id="插槽："><a href="#插槽：" class="headerlink" title="插槽："></a>插槽：</h2><p>#default其实就是v-slot:default的缩写</p>
+<h2 id="小练习："><a href="#小练习：" class="headerlink" title="小练习："></a>小练习：</h2><ul>
+<li>渲染功能：声明一个响应式数据列表，定义一个函数，然后在用生命周期钩子，在挂载完成(onmounted)的时候，就是onmounted()里面调用我自定义的函数，实现从后端返回数据与我自己定义的响应式数据列表进行的替换。</li>
+</ul>
+<blockquote>
+<p>其中，v-bind进行数据的渲染，标签里面的prop进行数据key的一一对应，</p>
+</blockquote>
+<ul>
+<li>给删除按键绑定点击监听事件，拿到要删除的id，使用axios调用接口进行数据删除，随后使用渲染功能将删除后的页面重新渲染到页面上。</li>
+<li>编辑功能：首先模板引用让父与子进行组件之间的联系，插槽可以拿出我渲染对象时的每一个具体对象。然后对于子组件进行逻辑的书写，定义一个ref响应式数据,规范好数据的格式，将这个方法defineExpose暴露出去，父亲可以使用，对子集的确认绑定update更新，逻辑为调用axios接口更改数据，关闭弹框，列表的重新渲染。</li>
+</ul>
+<h2 id="computed：需要return返回值，否则是不奏效的"><a href="#computed：需要return返回值，否则是不奏效的" class="headerlink" title="computed：需要return返回值，否则是不奏效的"></a>computed：需要return返回值，否则是不奏效的</h2><p>与方法action不同的是，在写完操作逻辑的时候，必须要使用return返回，否则也页面是没有数据的</p>
+<p>在我使用自定义的scss属性的时候，我必须要给style标签一个属性，即就是<style lang="scss"><style>，同时也需要配置自动导入设置</p>
+<p>axios的默认请求方法是get，即就是我不需要在配置项methods里面写‘get’</p>
+<h2 id="默认导出和按需导出"><a href="#默认导出和按需导出" class="headerlink" title="默认导出和按需导出"></a>默认导出和按需导出</h2><blockquote>
+<p>默认导出：导入的时候不用写{}</p>
+</blockquote>
+<p><img src="https://raw.githubusercontent.com/lian-zhao-8848/image/main/20260212191254982.png" alt="img"></p>
+<blockquote>
+<p>按需导出</p>
+</blockquote>
+<p><img src="https://raw.githubusercontent.com/lian-zhao-8848/image/main/20260212191303386.png" alt="img"></p>
+<blockquote>
+<p>懒加载，就是当我没有进入目标页面的时候，页面是不刷新的，而是说当我获取滚轮距离进行判断，当进入当前</p>
+<p>页面的时候，我的目标图片路径才会加载出来</p>
+</blockquote>
+<h2 id="两种传参："><a href="#两种传参：" class="headerlink" title="两种传参："></a>两种传参：</h2><p>Query参数：category?id&#x3D;1005000，这个是？？？？？？？？</p>
+<p>Params 参数：category&#x2F;1005000，这个直接是斜杠&#x2F;&#x2F;&#x2F;</p>
+<p> z-index: 98;要配合定位使用，否则就是无效的</p>
+<p>即就是position：absolute，fixed这些</p>
+<blockquote>
+<p>对于路由来说，是由嵌套关系决定的通常在main.js全局配置属性，然后就可以使用占位符号， <RouterView />进行占位</p>
+<p>那么说什么是一级路由和二级路由，区别就在于一级路由的占位符是写在App.vue那个大的属性中，但是二级路由就是写在某个一级路由内部，小的组件。</p>
+</blockquote>
+<p><code>onBeforeRouteUpdate</code> 是一个专门为<strong>组件复用</strong>场景设计的“守卫”函数。</p>
+<p>解决了路由跳转要重新触发网络请求的问题。</p>
+<p>今天犯的大错误就是说，引入文件的时候，自动给我导入的文件是有问题的，以后我要对照我引入的文件进行一个检验，保证路径是正确的，否则排查起来是很难的，困扰了我很久才解决。</p>
+<h2 id="父子组件通信："><a href="#父子组件通信：" class="headerlink" title="父子组件通信："></a>父子组件通信：</h2><p>父传子是使用Props，配置项是defineProps</p>
+<p>而自定义事件@是子传父，配置项是defineEmit</p>
+<h2 id="es6的拓展运算符拼接数组："><a href="#es6的拓展运算符拼接数组：" class="headerlink" title="es6的拓展运算符拼接数组："></a>es6的拓展运算符拼接数组：</h2><p>goodList.value &#x3D; […goodList.value, …res.result.items]</p>
+<p> scrollBehavior() {</p>
+<p>​    return {</p>
+<p>​      top: 0</p>
+<p>​    }</p>
+<p>  }这个是路由行为的定制，是引入路由组件createRouter的，然后通过改写top值，进行返回地点的定制</p>
+<p>v-on是事件监听，可以用@来代替</p>
+<h2 id="class增强对象语法"><a href="#class增强对象语法" class="headerlink" title="class增强对象语法:"></a>class增强对象语法:</h2><p>:class&#x3D;”{ active: i &#x3D;&#x3D;&#x3D; activeIndex }</p>
+<p>{ ‘类名’: 布尔值 }进行类名的批量添加</p>
+<p> @click&#x3D;”$router.push(‘&#x2F;login’)”路由跳转的操作，$router是路由的全局配置对象，和push方法组合使用就可以达到效果</p>
+<p>你在对于传值的默认值的时候，有的时候是1，有的时候又是0，这个你得自己去判断，而不是胡乱写默认值</p>
+<p>对于生命周期钩子：</p>
+<p>onMounted钩子是组件挂在完成</p>
+<p>onUnmounted钩子是组件即将销毁时候的钩子</p>
+<h2 id="组合式API："><a href="#组合式API：" class="headerlink" title="组合式API："></a>组合式API：</h2><h3 id="setup"><a href="#setup" class="headerlink" title="setup:"></a>setup:</h3><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">&lt;script&gt;</span><br><span class="line"><span class="comment">//默认导出，导入名字任意取，不用像具名导出一样import &#123;   &#125;</span></span><br><span class="line">  <span class="keyword">export</span> <span class="keyword">default</span> &#123;</span><br><span class="line">    <span class="title function_">setup</span>(<span class="params"></span>)&#123;</span><br><span class="line">      <span class="keyword">const</span> message = <span class="string">&#x27;this is message&#x27;</span></span><br><span class="line">      <span class="keyword">const</span> <span class="title function_">logMessage</span> = (<span class="params"></span>)=&gt;&#123;</span><br><span class="line">        <span class="variable language_">console</span>.<span class="title function_">log</span>(message)</span><br><span class="line">      &#125;</span><br><span class="line">      <span class="comment">// 必须return才可以</span></span><br><span class="line">      <span class="keyword">return</span> &#123;</span><br><span class="line">        message,</span><br><span class="line">        logMessage</span><br><span class="line">      &#125;</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;</span><br><span class="line">&lt;/script&gt;</span><br></pre></td></tr></table></figure>
+
+<p>下面是其语法糖形式:</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&lt;script setup&gt;</span><br><span class="line">  <span class="keyword">const</span> message = <span class="string">&#x27;this is message&#x27;</span></span><br><span class="line">  <span class="keyword">const</span> <span class="title function_">logMessage</span> = (<span class="params"></span>)=&gt;&#123;</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(message)</span><br><span class="line">  &#125;</span><br><span class="line">&lt;/script&gt;</span><br></pre></td></tr></table></figure>
+
+<h2 id="父子组件通信：-1"><a href="#父子组件通信：-1" class="headerlink" title="父子组件通信："></a>父子组件通信：</h2><h3 id="父传子："><a href="#父传子：" class="headerlink" title="父传子："></a>父传子：</h3><p><img src="https://raw.githubusercontent.com/lian-zhao-8848/image/main/20260212191255026.png" alt="img"></p>
+<h3 id="子传父："><a href="#子传父：" class="headerlink" title="子传父："></a>子传父：</h3><p><img src="https://raw.githubusercontent.com/lian-zhao-8848/image/main/20260212191312784.png" alt="img"></p>
+<h2 id="css补充："><a href="#css补充：" class="headerlink" title="css补充："></a>css补充：</h2><h3 id="单行文本溢出隐藏"><a href="#单行文本溢出隐藏" class="headerlink" title="单行文本溢出隐藏"></a>单行文本溢出隐藏</h3><h2 id=""><a href="#" class="headerlink" title=""></a><img src="https://raw.githubusercontent.com/lian-zhao-8848/image/main/20260212191323301.png" alt="img"></h2><div class="note blue icon-padding flat"><i class="note-icon fas fa-link"></i><p><strong>参考资料</strong></p>
+<ul>
+<li>qianguyihao:  <a target="_blank" rel="noopener" href="https://github.com/qianguyihao">https://github.com/qianguyihao</a></li>
+<li>Web 教程:  <a target="_blank" rel="noopener" href="https://github.com/qianguyihao/Web">https://github.com/qianguyihao/Web</a></li>
+</ul>
+</div>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="http://39.96.115.101">lianzhao</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://39.96.115.101/2026/02/12/%E5%B0%8F%E5%85%94%E9%B2%9C%E7%94%B5%E5%95%86/">http://39.96.115.101/2026/02/12/%E5%B0%8F%E5%85%94%E9%B2%9C%E7%94%B5%E5%95%86/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="http://39.96.115.101" target="_blank">翔翔上的牙印</a>！</span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="/img/head.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/02/12/vue2-3/" title="vue2/3"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">vue2/3</div></div><div class="info-2"><div class="info-item-1">Vue中有两种数据绑定： 单向数据绑定:数据只能从data流向页面，（即就是在Vue调试工具进行操作，页面的内容会改变 双向数据绑定:v-model 双向数据绑定只能用于表单数据元素上面（input,select）    基本指令：条件渲染  v-if v-else：指的是对于两个表单，把所有情况分为两种，显示一种。  列表渲染  v-for：条件渲染 v-for&#x3D;”(item,index) in list” :key&#x3D;’item.id’  :key &#x3D; “item.id”的作用是：唯一标识符，对于DOM元素每次不是重新渲染，而是尽可能地复用。（如果没有id属性的话，:key&#x3D;”index”）  v-model可以同步获取表单元素，例如表单的选中与否，都可以通过这个属性与之绑定。(双向绑定)   他有三个属性：   lazy：只有失去焦点或者是回车键才会触发  1&lt;input v-model.lazy=&quot;msg&quot;&gt;   number：将字符串转换为有效数字 trim输入首尾空格进行过滤（去掉首位空格，邮箱手机...</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/head.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">lianzhao</div><div class="author-info-description">个人笔记</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">8</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/lian-zhao-8848"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8F%92%E6%A7%BD%EF%BC%9A"><span class="toc-number">1.</span> <span class="toc-text">插槽：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%8F%E7%BB%83%E4%B9%A0%EF%BC%9A"><span class="toc-number">2.</span> <span class="toc-text">小练习：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#computed%EF%BC%9A%E9%9C%80%E8%A6%81return%E8%BF%94%E5%9B%9E%E5%80%BC%EF%BC%8C%E5%90%A6%E5%88%99%E6%98%AF%E4%B8%8D%E5%A5%8F%E6%95%88%E7%9A%84"><span class="toc-number">3.</span> <span class="toc-text">computed：需要return返回值，否则是不奏效的</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/%E5%B0%8F%E5%85%94%E9%B2%9C%E7%94%B5%E5%95%86/" title="小兔鲜电商">小兔鲜电商</a><time datetime="2026-02-12T11:12:17.000Z" title="发表于 2026-02-12 19:12:17">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/vue2-3/" title="vue2/3">vue2/3</a><time datetime="2026-02-12T11:10:46.000Z" title="发表于 2026-02-12 19:10:46">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/js/" title="js">js</a><time datetime="2026-02-12T11:07:14.000Z" title="发表于 2026-02-12 19:07:14">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/css%E8%BF%9B%E9%98%B6/" title="css基础">css基础</a><time datetime="2026-02-12T11:05:38.000Z" title="发表于 2026-02-12 19:05:38">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/css%E5%9F%BA%E7%A1%80/" title="css基础">css基础</a><time datetime="2026-02-12T10:09:53.000Z" title="发表于 2026-02-12 18:09:53">2026-02-12</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By lianzhao</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

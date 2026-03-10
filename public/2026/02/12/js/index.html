@@ -1,0 +1,665 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>js | 翔翔上的牙印</title><meta name="author" content="lianzhao"><meta name="copyright" content="lianzhao"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="基本要求：window.onload：先加载，最后执行： 浏览器默认是从上往下执行代码的  因为我的js代码一般都要写到最后，script写在body的最后面，但是我想写在head的话，我就需要使用window.onload给他包裹起来，当所有的加载都完毕的时候，执行包裹的代码。  这个和vue3中的生命周期钩子，onMounted类似，都是加载完成后在进行。  对于弹窗：12console.lo">
+<meta property="og:type" content="article">
+<meta property="og:title" content="js">
+<meta property="og:url" content="http://39.96.115.101/2026/02/12/js/index.html">
+<meta property="og:site_name" content="翔翔上的牙印">
+<meta property="og:description" content="基本要求：window.onload：先加载，最后执行： 浏览器默认是从上往下执行代码的  因为我的js代码一般都要写到最后，script写在body的最后面，但是我想写在head的话，我就需要使用window.onload给他包裹起来，当所有的加载都完毕的时候，执行包裹的代码。  这个和vue3中的生命周期钩子，onMounted类似，都是加载完成后在进行。  对于弹窗：12console.lo">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://39.96.115.101/img/head.jpg">
+<meta property="article:published_time" content="2026-02-12T11:07:14.000Z">
+<meta property="article:modified_time" content="2026-02-12T11:09:07.206Z">
+<meta property="article:author" content="lianzhao">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://39.96.115.101/img/head.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "js",
+  "url": "http://39.96.115.101/2026/02/12/js/",
+  "image": "http://39.96.115.101/img/head.jpg",
+  "datePublished": "2026-02-12T11:07:14.000Z",
+  "dateModified": "2026-02-12T11:09:07.206Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "lianzhao",
+      "url": "http://39.96.115.101"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/head.jpg"><link rel="canonical" href="http://39.96.115.101/2026/02/12/js/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'js',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/head.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">8</div></a><a href="/tags/"><div class="headline">介绍</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">翔翔上的牙印</span></a><a class="nav-page-title" href="/"><span class="site-name">js</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-user"></i><span> 关于我</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">js</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-02-12T11:07:14.000Z" title="发表于 2026-02-12 19:07:14">2026-02-12</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-02-12T11:09:07.206Z" title="更新于 2026-02-12 19:09:07">2026-02-12</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%89%8D%E7%AB%AF/">前端</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h2 id="基本要求："><a href="#基本要求：" class="headerlink" title="基本要求："></a>基本要求：</h2><h4 id="window-onload：先加载，最后执行："><a href="#window-onload：先加载，最后执行：" class="headerlink" title="window.onload：先加载，最后执行："></a>window.onload：先加载，最后执行：</h4><blockquote>
+<p>浏览器默认是从上往下执行代码的</p>
+</blockquote>
+<p>因为我的js代码一般都要写到最后，script写在body的最后面，但是我想写在head的话，我就需要使用window.onload给他包裹起来，当所有的加载都完毕的时候，执行包裹的代码。</p>
+<blockquote>
+<p>这个和vue3中的生命周期钩子，onMounted类似，都是加载完成后在进行。</p>
+</blockquote>
+<h4 id="对于弹窗："><a href="#对于弹窗：" class="headerlink" title="对于弹窗："></a>对于弹窗：</h4><figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">console<span class="selector-class">.log</span>()//用于调试</span><br><span class="line">alert()//用于浏览器弹框</span><br></pre></td></tr></table></figure>
+
+<h4 id="网页内容输入"><a href="#网页内容输入" class="headerlink" title="网页内容输入:"></a>网页内容输入:</h4><p>document.write()</p>
+<h3 id="常量和变量："><a href="#常量和变量：" class="headerlink" title="常量和变量："></a>常量和变量：</h3><p>ES6新增：const和let，其中const为常量，let为变量</p>
+<p>而在之前还有var，现在不用了。</p>
+<ol>
+<li>可以先使用在声明，存在变量提升，仅仅是不用声明了，但是依旧是没有赋值的，此时打印仍为undefined，只是不报错罢了。</li>
+<li>没有块级作用域，要么是全局要么是整个函数（不会被if、for{}给包起来）</li>
+</ol>
+<p>对于const、let，同时变量声明是有顺序的，后面的值会把前面的给覆盖掉。</p>
+<blockquote>
+<p>对于const为常量的理解：不可变的是指针内存地址，而不是对象内部的数据</p>
+</blockquote>
+<p>例如const arr &#x3D; [],你可以通过数组的push方法进行修改里面的内容，但是不能让arr &#x3D; [1]指向一个新的数组</p>
+<h2 id="基本数据类型："><a href="#基本数据类型：" class="headerlink" title="基本数据类型："></a>基本数据类型：</h2><blockquote>
+<p>引用数据类型只有一种，那就是Object</p>
+</blockquote>
+<ul>
+<li><strong>对象属性：</strong> 你可以随意给它添加 <code>name</code>, <code>age</code> 等属性。</li>
+<li><strong>动态性：</strong> 因为是值传递，可以在运行时随时增删改内容。</li>
+<li><strong>共享性：</strong> 多个变量可以指向同一个内存空间，修改的只是值。</li>
+</ul>
+<h3 id="栈内存和堆内存："><a href="#栈内存和堆内存：" class="headerlink" title="栈内存和堆内存："></a>栈内存和堆内存：</h3><p>栈内存是对于数据进行操作，而我的堆内存是对于内存地址进行操作，速度慢一些。</p>
+<h3 id="字符串：string"><a href="#字符串：string" class="headerlink" title="字符串：string"></a>字符串：string</h3><h4 id="转义字符："><a href="#转义字符：" class="headerlink" title="转义字符："></a>转义字符：</h4><ul>
+<li><code>\&#39;</code> 表示 <code>&#39;</code> 单引号</li>
+<li><code>\&quot;</code> 表示 <code>&quot;</code> 双引号</li>
+<li><code>\\</code> 表示<code>\</code></li>
+<li><code>\r</code> 表示回车</li>
+<li><code>\n</code> 表示换行。n 的意思是 newline。</li>
+<li><code>\t</code> 表示缩进。t 的意思是 tab，制表符。</li>
+<li><code>\b</code> 表示空格。b 的意思是 blank。</li>
+</ul>
+<blockquote>
+<p>这些的作用就是，因为都是字符串类型，需要使用引号，会与我的引号重复，所以说需要使用特殊的字符来代替我所想要表达的意思。</p>
+</blockquote>
+<h4 id="字符串拼接："><a href="#字符串拼接：" class="headerlink" title="字符串拼接："></a>字符串拼接：</h4><p>用**+（更加偏向隐式转化为字符串类型），而别的运算符更加偏向转为number**</p>
+<p>当使用拼接的时候，会自动把数据类型转换为字符串类型。</p>
+<h3 id="隐式转换："><a href="#隐式转换：" class="headerlink" title="隐式转换："></a>隐式转换：</h3><p><code>-</code>、<code>*</code>、<code>/</code>、<code>%</code>这几个符号会自动进行隐式转换，是将字符串类型自动转换为数字类型。（记住没有+）</p>
+<blockquote>
+<p>对于+来说，字符串的拼接是最优先的。</p>
+</blockquote>
+<h4 id="模板字符串：（很常用）"><a href="#模板字符串：（很常用）" class="headerlink" title="模板字符串：（很常用）"></a>模板字符串：（很常用）</h4><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> name = <span class="string">&#x27;qianguyihao&#x27;</span>;</span><br><span class="line"><span class="keyword">var</span> age = <span class="string">&#x27;26&#x27;</span>;</span><br><span class="line"></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;我是&#x27;</span> + name + <span class="string">&#x27;,age:&#x27;</span> + age); <span class="comment">//传统写法</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">`我是<span class="subst">$&#123;name&#125;</span>,age:<span class="subst">$&#123;age&#125;</span>`</span>); <span class="comment">//ES6 写法。注意语法格式，在括号里面是反引号``</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="数值型-Number："><a href="#数值型-Number：" class="headerlink" title="数值型:Number："></a>数值型:Number：</h3><ol>
+<li><strong>不分家：</strong> JS 不分 <code>int</code>, <code>float</code>, <code>double</code>，统一都是 <code>Number</code>（底层是 64 位浮点数）。</li>
+<li><strong>有陷阱：</strong> 小数运算不精准（如 <code>0.1 + 0.2 != 0.3</code>），因为二进制存储时会产生舍入误差（计算机都是二进制，就像十进制1&#x2F;3&#x3D;0.33333…..一样，二进制也无法处理小数，会产生误差）。</li>
+<li><strong>避坑指南：</strong> &gt;     当涉及小数计算，先<strong>乘 10 的倍数</strong>化为整数，算完再<strong>除回去</strong>。例如:(0.1× 10 + 0.2 × 10) &#x2F; 10 &#x3D; 0.3<ol>
+<li>或者使用 <code>toFixed(n)</code> 保留几位小数（注意：返回的是字符串）。</li>
+</ol>
+</li>
+</ol>
+<h3 id="连字符和加号的区别："><a href="#连字符和加号的区别：" class="headerlink" title="连字符和加号的区别："></a>连字符和加号的区别：</h3><p>如果+两边都是数字，那么就是加号，否则就是连字符。</p>
+<h3 id="对于Undefined和null："><a href="#对于Undefined和null：" class="headerlink" title="对于Undefined和null："></a>对于Undefined和null：</h3><p>更常用的是Underfined，null只是一个用来定义空对象的。</p>
+<p>在进行计算的时候，underfine和任何进行计算都是NaN，而null可以当成0来计算。</p>
+<h2 id="数据类型的转化："><a href="#数据类型的转化：" class="headerlink" title="数据类型的转化："></a>数据类型的转化：</h2><h3 id="显式类型转换"><a href="#显式类型转换" class="headerlink" title="显式类型转换:"></a>显式类型转换:</h3><ul>
+<li>toString()</li>
+<li>String()</li>
+<li>Number()</li>
+<li>parseInt(string)</li>
+<li>parseFloat(string)</li>
+<li>Boolean()</li>
+</ul>
+<h3 id="隐式类型转换："><a href="#隐式类型转换：" class="headerlink" title="隐式类型转换："></a>隐式类型转换：</h3><ul>
+<li>isNaN() 函数</li>
+<li>自增&#x2F;自减运算符：<code>++</code>、<code>—-</code></li>
+<li>运算符：正号<code>+a</code>、负号<code>-a</code></li>
+<li>运算符：加号<code>+</code></li>
+<li>运算符：<code>-</code>、<code>*</code>、<code>/</code>、<code>%</code></li>
+<li>比较运算符：<code>&lt;</code>、<code>&gt;</code>、 <code>&lt;=</code>、 <code>&gt;=</code>、<code>==</code>等。比较运算符的运算结果都是布尔值：要么是 true，要么是 false。</li>
+<li>逻辑运算符：<code>&amp;&amp;</code>、<code>||</code>、<code>!</code> 。非布尔值进行与或运算时，会先将其转换为布尔值，然后再运算。<code>&amp;&amp;</code>、<code>||</code>的运算结果是原值，<code>!</code>的运算结果为布尔值。</li>
+</ul>
+<blockquote>
+<p>隐式类型转换实际上还是调用显示转换的方法。</p>
+</blockquote>
+<h3 id="转换为String："><a href="#转换为String：" class="headerlink" title="转换为String："></a>转换为String：</h3><ol>
+<li>调用tostring方法：</li>
+</ol>
+<p>该方法不会影响到原变量，但是对于null和undefined是无法转换的，会报错。</p>
+<figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">let a1 = <span class="number">123</span>;</span><br><span class="line">console<span class="selector-class">.log</span>(a1<span class="selector-class">.tostring</span>);</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>对于进制来说（二进制等），只是表现形式，但是对于计算机来说，所有的表现形式实质上都是字符串。</p>
+</blockquote>
+<ol>
+<li>调用string方法：</li>
+</ol>
+<p>它和tostring方法不一样的就是，更加安全，即就是对于null和undefined来说，不会报错。</p>
+<blockquote>
+<p>对于其他本质上就是在调用tostring，而对于特殊的：将 undefined 直接转换为 “undefined”，将 null 直接转换为 “null”。</p>
+</blockquote>
+<h3 id="转换为Number："><a href="#转换为Number：" class="headerlink" title="转换为Number："></a>转换为Number：</h3><h4 id="使用number（）函数"><a href="#使用number（）函数" class="headerlink" title="使用number（）函数"></a>使用number（）函数</h4><table>
+<thead>
+<tr>
+<th>原始值</th>
+<th>转换后的值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>字符串</td>
+<td>（1）字符串去掉首尾空格后，剩余字符串的内容如果是纯数字，则直接将其转换为数字。 （2）字符串去掉首尾空格后，剩余字符串包的内容只要含了其他非数字的内容（小数点按数字来算），则转换为 NaN。怎么理解这里的 NaN 呢？可以这样理解，使用 Number() 函数之后，如果无法转换为数字，就会转换为 NaN。 （3）如果字符串是一个空串或者是一个全是空格的字符串，则转换为 0。</td>
+</tr>
+<tr>
+<td>布尔值</td>
+<td>true 转成 1；false 转成 0</td>
+</tr>
+<tr>
+<td>undefined</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>null</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<h3 id="parseInt"><a href="#parseInt" class="headerlink" title="parseInt:"></a>parseInt:</h3><ul>
+<li>parseInt()&#x2F;parseFloat() ：提取出最前面的数字部分（开头如果是空格，则自动忽略空格）；没提取出来，那就返回 NaN。</li>
+</ul>
+<blockquote>
+<p>注意不是四舍五入保留整数，而是直接截断整数，例如5.8直接变成5</p>
+</blockquote>
+<p>有包含进制转化的功能：</p>
+<figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="selector-tag">var</span> <span class="selector-tag">a</span> = &#x27;<span class="number">110</span>&#x27;;</span><br><span class="line"></span><br><span class="line"><span class="selector-tag">var</span> num = parseInt(<span class="selector-tag">a</span>, <span class="number">16</span>); // 【重要】将 <span class="selector-tag">a</span> 当成 十六进制 来看待，转换成 十进制 的 num</span><br><span class="line"></span><br><span class="line">console<span class="selector-class">.log</span>(num);</span><br></pre></td></tr></table></figure>
+
+<h4 id="隐式转换类型："><a href="#隐式转换类型：" class="headerlink" title="隐式转换类型："></a>隐式转换类型：</h4><ol>
+<li>boolean + 数字 &#x3D; 数字</li>
+</ol>
+<p>boolean 型和数字型相加时， true 按 1 来算 ，false 按 0 来算。这里其实是先调 Number() 函数，将 Boolean 类型转为 Number 类型，然后再和 数字相加。</p>
+<ol>
+<li>null + 数字 &#x3D; 数字</li>
+</ol>
+<p>等价于：0 + 数字</p>
+<ol>
+<li>undefined + 数字 &#x3D; NaN</li>
+</ol>
+<p>计算结果：NaN</p>
+<ol>
+<li>任何值和 NaN 运算的结果都是 NaN。</li>
+</ol>
+<h3 id="转换为布尔："><a href="#转换为布尔：" class="headerlink" title="转换为布尔："></a>转换为布尔：</h3><blockquote>
+<p>空串和全是空格的字符串含义不同：</p>
+</blockquote>
+<p>其中空串为：’’ “”</p>
+<p>而全是空格的字符串：’               ‘</p>
+<p>就是这个意思</p>
+<h4 id="使用"><a href="#使用" class="headerlink" title="使用 !!"></a>使用 <code>!!</code></h4><p>使用 <code>!!</code>可以显式转换为 Boolean 类型。比如 <code>!!3</code>的结果是 true。</p>
+<h2 id="运算符："><a href="#运算符：" class="headerlink" title="运算符："></a>运算符：</h2><h3 id="幂运算："><a href="#幂运算：" class="headerlink" title="幂运算："></a>幂运算：</h3><p>ES6新增语法，**即就是：</p>
+<figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="number">2</span>**<span class="number">3</span>;</span><br><span class="line">Math<span class="selector-class">.pow</span>(<span class="number">2</span>, <span class="number">3</span>);</span><br></pre></td></tr></table></figure>
+
+<h3 id="浮点数："><a href="#浮点数：" class="headerlink" title="浮点数："></a>浮点数：</h3><ol>
+<li>不要直接比较两个浮点数的大小，肯定不对</li>
+<li>对于涉及金钱的数据处理交给后端</li>
+<li>因为计算机表示都是用二进制来表示的，无法精确表示浮点数，修改规则的话成本会非常高。</li>
+</ol>
+<h3 id="自加运算符："><a href="#自加运算符：" class="headerlink" title="自加运算符："></a>自加运算符：</h3><blockquote>
+<p>对于这种运算符来说，不能对常量和表达式使用，只能操作变量。</p>
+</blockquote>
+<h3 id="typeof："><a href="#typeof：" class="headerlink" title="typeof："></a>typeof：</h3><figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">typeof 数字（含 typeof NaN）//结果为number</span><br><span class="line">对于<span class="selector-attr">[]</span>和&#123;&#125;来说，他们都是空对象，返回结果为<span class="selector-tag">object</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="非布尔值的与或运算【重要】："><a href="#非布尔值的与或运算【重要】：" class="headerlink" title="非布尔值的与或运算【重要】："></a>非布尔值的与或运算【重要】：</h3><figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">//&amp;&amp;它就是且的意思，全真才能为真</span><br><span class="line"><span class="selector-tag">a</span>&amp;&amp;<span class="selector-tag">b</span>:如果第一个为真，返回第二个值</span><br><span class="line">     但是如果第一个为假，那么返回的就是第一个。</span><br><span class="line">     </span><br><span class="line">//||他是或的意思，只要有一个为真，返回结果就是真的</span><br><span class="line">a||b 如果第一个为假，那么返回第二个值。</span><br><span class="line">     如果第一个为真，直接返回第一个值。</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>对于三元运算符：其中&amp;&amp;就是从前往后找第一个fasle，如果找不到的话就返回最后一个。<ul>
+<li>对于||从前往后找第一个true，如果找不到就返回最后一个。</li>
+</ul>
+</li>
+</ul>
+<h3 id="和-区别："><a href="#和-区别：" class="headerlink" title="&#x3D;&#x3D;&#x3D;和&#x3D;&#x3D;区别："></a>&#x3D;&#x3D;&#x3D;和&#x3D;&#x3D;区别：</h3><p>&#x3D;&#x3D;会做隐式类型转换</p>
+<p>&#x3D;&#x3D;&#x3D;则不做类型转换。</p>
+<blockquote>
+<p>‘6’和6，是不等的，一个是字符串，一个是数字本身。</p>
+</blockquote>
+<h3 id="单目运算符和双目运算符："><a href="#单目运算符和双目运算符：" class="headerlink" title="单目运算符和双目运算符："></a>单目运算符和双目运算符：</h3><p>就比如+来说：</p>
+<p>单目：只有一个操作符，i++</p>
+<p>双目：多个，a+b</p>
+<h3 id="break和continue："><a href="#break和continue：" class="headerlink" title="break和continue："></a>break和continue：</h3><h4 id="break语句："><a href="#break语句：" class="headerlink" title="break语句："></a>break语句：</h4><ul>
+<li>可以用来退出switch语句或者整个循环语句（while、for循环）</li>
+<li>break会立即终止离他最近的循环语句</li>
+<li>label的使用：可以指定跳转循环</li>
+</ul>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> matrix = [</span><br><span class="line">  [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>],</span><br><span class="line">  [<span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>], <span class="comment">// 假设我们要找 5</span></span><br><span class="line">  [<span class="number">7</span>, <span class="number">8</span>, <span class="number">9</span>]</span><br><span class="line">];</span><br><span class="line"><span class="comment">// 定义一个标签名，通常大写或驼峰，紧跟冒号</span></span><br><span class="line"><span class="attr">outerLoop</span>: </span><br><span class="line"><span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i &lt; matrix.<span class="property">length</span>; i++) &#123;</span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">`正在检查第 <span class="subst">$&#123;i&#125;</span> 行...`</span>);</span><br><span class="line">  </span><br><span class="line">  <span class="keyword">for</span> (<span class="keyword">let</span> j = <span class="number">0</span>; j &lt; matrix[i].<span class="property">length</span>; j++) &#123;</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">`  检查数值: <span class="subst">$&#123;matrix[i][j]&#125;</span>`</span>);</span><br><span class="line">    </span><br><span class="line">    <span class="keyword">if</span> (matrix[i][j] === <span class="number">5</span>) &#123;</span><br><span class="line">      <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;✅ 找到了！停止所有循环。&#x27;</span>);</span><br><span class="line">      <span class="comment">// 直接跳出名为 outerLoop 的外层循环</span></span><br><span class="line">      <span class="keyword">break</span> outerLoop; </span><br><span class="line">    &#125;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;循环已彻底结束&#x27;</span>);</span><br></pre></td></tr></table></figure>
+
+<h4 id="continue语句："><a href="#continue语句：" class="headerlink" title="continue语句："></a>continue语句：</h4><p>break是退出所有循环，而continue是退出当前循环</p>
+<p>其余的性质都是通用的。</p>
+<blockquote>
+<p>循环来说：</p>
+</blockquote>
+<p>打印99乘法表，在输出的时候第二个循环参数在前，如果需要整齐，需要设置一个span标签，并且给其设置inline-block属性，如果需要在块级元素中居中，text-align：center；因为不同数字大小是不同的，所以说可以统一规格，每个块的大小是一样的，完全能容纳乘法元素</p>
+<p>其中block是独占一行，不管内容有多少都是独占一行</p>
+<p>但是inline-block，是排满一行才会换行。</p>
+<h2 id="内置对象："><a href="#内置对象：" class="headerlink" title="内置对象："></a>内置对象：</h2><p>创建对象：let obj1 &#x3D; new Object();</p>
+<blockquote>
+<p>属性和方法只能添加给对象，不能添加给基本数据类型。</p>
+</blockquote>
+<h3 id="基本包装类型："><a href="#基本包装类型：" class="headerlink" title="基本包装类型："></a>基本包装类型：</h3><blockquote>
+<p>在底层是以字符串数组的形式保存的，因此既可以获得字符串长度，也可以根据index索引获取单个位置的元素，就像操作数组一样。</p>
+</blockquote>
+<figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">let str = &#x27;smyhvae&#x27;;</span><br><span class="line">console<span class="selector-class">.log</span>(str<span class="selector-class">.length</span>); // 获取字符串的长度</span><br><span class="line">console<span class="selector-class">.log</span>(str<span class="selector-attr">[2]</span>); // 获取字符串中的第<span class="number">3</span>个字符（下标为<span class="number">2</span>的字符）</span><br></pre></td></tr></table></figure>
+
+<h3 id="string字符串的常见方法："><a href="#string字符串的常见方法：" class="headerlink" title="string字符串的常见方法："></a>string字符串的常见方法：</h3><ul>
+<li>查找字符串：indexOf()从前往后遍历<ul>
+<li>lastIndexOf()从后往前遍历</li>
+<li>查询结果为-1说明没找到</li>
+</ul>
+</li>
+</ul>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">索引值 = str.<span class="title function_">indexOf</span>(想要查询的字符串, [起始位置]);</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">let</span> paragraph = <span class="string">&quot;小明喜欢看书，小明也喜欢写代码，小明还喜欢运动。&quot;</span>;</span><br><span class="line"><span class="keyword">let</span> target = <span class="string">&quot;小明&quot;</span>;</span><br><span class="line"><span class="keyword">let</span> pos = paragraph.<span class="title function_">indexOf</span>(target); <span class="comment">// 找到第一个小明</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">while</span> (pos !== -<span class="number">1</span>) &#123;</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">`在位置 <span class="subst">$&#123;pos&#125;</span> 发现了一个小明`</span>);</span><br><span class="line">    <span class="comment">// 关键点：从当前位置 + 1 的地方继续往后找，否则会陷入死循环</span></span><br><span class="line">    pos = paragraph.<span class="title function_">indexOf</span>(target, pos + <span class="number">1</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="endsWith和startsWith："><a href="#endsWith和startsWith：" class="headerlink" title="endsWith和startsWith："></a>endsWith和startsWith：</h3><blockquote>
+<p>这俩的起始索引不一样</p>
+</blockquote>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 因为指定了起始位置为3，所以是在 defg 这个字符串中检索。</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(name.<span class="title function_">startsWith</span>(<span class="string">&#x27;d&#x27;</span>,<span class="number">3</span>)); <span class="comment">// 打印结果：true</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(name.<span class="title function_">startsWith</span>(<span class="string">&#x27;c&#x27;</span>,<span class="number">3</span>)); <span class="comment">// 打印结果：false</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 因为指定了截止位置为3，所以是在 abc 这个长度为3字符串中检索(实际上是前三个索引0,1,2)</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(name.<span class="title function_">endsWith</span>(<span class="string">&#x27;c&#x27;</span>, <span class="number">3</span>)); <span class="comment">// 打印结果：true</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(name.<span class="title function_">endsWith</span>(<span class="string">&#x27;d&#x27;</span>, <span class="number">3</span>)); <span class="comment">// 打印结果：false</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="获取指定位置字符串-（str-通过-操作符进行访问）"><a href="#获取指定位置字符串-（str-通过-操作符进行访问）" class="headerlink" title="获取指定位置字符串:（str.通过.操作符进行访问）"></a>获取指定位置字符串:（str.通过.操作符进行访问）</h3><ol>
+<li>charAt(index) （老代码的维护）</li>
+<li>str[index]（最常用）</li>
+<li>charCodeAt(index)<ol>
+<li>返回指定字符串的Unicode编码，不会修改原字符串。（a是97，A是65）</li>
+</ol>
+</li>
+</ol>
+<h3 id="字符串截取"><a href="#字符串截取" class="headerlink" title="字符串截取:"></a>字符串截取:</h3><ol>
+<li><h4 id="slice-方法：-支持负数"><a href="#slice-方法：-支持负数" class="headerlink" title="slice()方法：(支持负数)"></a>slice()方法：(支持负数)</h4></li>
+</ol>
+<ul>
+<li><code>(2, 5)</code> 截取时，包左不包右。</li>
+<li><code>(2)</code> 表示从指定的索引位置开始，截取到最后。</li>
+<li><code>(-3)</code> 表示从倒数第三个开始，截取到最后。</li>
+<li><code>(1, -1)</code> 表示从第一个截取到倒数第一个。（对于hello来说，截取的是ell）</li>
+</ul>
+<blockquote>
+<p>特殊在于如果前面的值大于后面，直接返回空字符串。</p>
+</blockquote>
+<ol>
+<li><h4 id="substring"><a href="#substring" class="headerlink" title="substring()"></a>substring()</h4></li>
+</ol>
+<blockquote>
+<p>其余和slice方法一样</p>
+</blockquote>
+<p>特殊的就是，不能接受负值，如果传递的是负值，默认使用0。</p>
+<p>如果第二个参数小于第一个参数，比如说， <code>substring(1, 0)</code>相当于截取的是第一个字符。（注意substring会把所有的负数当作NaN处理，也就不存在<code>substring(1, -2)</code>这种交换方法）</p>
+<p>和slice不同，可以自作聪明，如果后面的数字大于前面的话，会进行自动交换。</p>
+<h3 id="split-字符串转换为数组（很重要）"><a href="#split-字符串转换为数组（很重要）" class="headerlink" title="split():字符串转换为数组（很重要）"></a>split():字符串转换为数组（很重要）</h3><blockquote>
+<p>通过指定分隔符，将字符串拆分成一个数组。不会改变原字符串。</p>
+</blockquote>
+<p>split()无参数，就是将一整个字符串添加到数组中。</p>
+<p>split(‘’)，把每一个字符添加到数组中</p>
+<p>其余就是在’’加指定字符进行分割。</p>
+<blockquote>
+<p>注意:在切割的时候，如果是切割的是两个数字中间的数，会返回两个值，但是呢，如果右边没有值的话，我会返回一个空字符串。</p>
+</blockquote>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 例子 1：标准分割</span></span><br><span class="line"><span class="keyword">let</span> names = <span class="string">&quot;张三,李四,王五&quot;</span>;</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(names.<span class="title function_">split</span>(<span class="string">&quot;,&quot;</span>)); <span class="comment">// [&quot;张三&quot;, &quot;李四&quot;, &quot;王五&quot;]</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 例子 2：你提到的边界情况（右边没值）</span></span><br><span class="line"><span class="keyword">let</span> str = <span class="string">&quot;1,2,&quot;</span>; </span><br><span class="line"><span class="keyword">let</span> result = str.<span class="title function_">split</span>(<span class="string">&quot;,&quot;</span>);</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(result); <span class="comment">// [&quot;1&quot;, &quot;2&quot;, &quot;&quot;] </span></span><br><span class="line"><span class="comment">// 看！逗号右边虽然没东西，但它依然占了一个“空字符串”的位置。</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 例子 3：无参数 vs 空字符串参数</span></span><br><span class="line"><span class="keyword">let</span> word = <span class="string">&quot;Hi&quot;</span>;</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(word.<span class="title function_">split</span>());   <span class="comment">// [&quot;Hi&quot;] （整个塞进去）</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(word.<span class="title function_">split</span>(<span class="string">&#x27;&#x27;</span>)); <span class="comment">// [&quot;H&quot;, &quot;i&quot;] （每个字符都拆开）</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="replace"><a href="#replace" class="headerlink" title="replace():"></a>replace():</h3><p>（返回的是一个新的字符串，旧的不需要接受） &#x3D; str.replace(被替换的子串，新的子串);</p>
+<p>只能替换第一个字符串，如果要替换所有的字符串，需要使用正则表达式</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> str = <span class="string">&quot;苹果红了，苹果甜了，苹果熟了&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 我想把“苹果”都换成“大西瓜”</span></span><br><span class="line"><span class="keyword">let</span> newStr = str.<span class="title function_">replace</span>(<span class="string">&quot;苹果&quot;</span>, <span class="string">&quot;大西瓜&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(newStr); </span><br><span class="line"><span class="comment">// 结果是：&quot;大西瓜红了，苹果甜了，苹果熟了&quot;</span></span><br><span class="line"><span class="comment">// 只有第一个变了，后面的“苹果”依然稳如泰山。</span></span><br></pre></td></tr></table></figure>
+
+<p>正则表达式：</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> str = <span class="string">&quot;apple, apple, apple&quot;</span>;</span><br><span class="line"><span class="comment">// 把 &quot;apple&quot; 放在两个斜杠中间，后面加个 g</span></span><br><span class="line"><span class="keyword">let</span> newStr = str.<span class="title function_">replace</span>(<span class="regexp">/apple/g</span>, <span class="string">&quot;banana&quot;</span>);</span><br><span class="line"></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(newStr); <span class="comment">// &quot;banana, banana, banana&quot;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="replaceAll-比正则表达式简单一些"><a href="#replaceAll-比正则表达式简单一些" class="headerlink" title="replaceAll();(比正则表达式简单一些)"></a>replaceAll();(比正则表达式简单一些)</h3><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> str = <span class="string">&quot;apple, apple, apple&quot;</span>;</span><br><span class="line"><span class="keyword">let</span> newStr = str.<span class="title function_">replaceAll</span>(<span class="string">&quot;apple&quot;</span>, <span class="string">&quot;banana&quot;</span>); <span class="comment">// 顾名思义，全部替换</span></span><br><span class="line"></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(newStr); <span class="comment">// &quot;banana, banana, banana&quot;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="repeat-："><a href="#repeat-：" class="headerlink" title="repeat()："></a>repeat()：</h3><p>重复字符串，可以用来模糊处理电话号码的后四位</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> telephone = <span class="string">&#x27;13088889999&#x27;</span>;</span><br><span class="line"><span class="keyword">const</span> mix_telephone = telephone.<span class="title function_">slice</span>(<span class="number">0</span>, -<span class="number">4</span>) + <span class="string">&#x27;*&#x27;</span>.<span class="title function_">repeat</span>(<span class="number">4</span>); <span class="comment">// 模糊电话号码的后四位</span></span><br><span class="line"></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(telephone); <span class="comment">// 打印结果：13088889999</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(mix_telephone); <span class="comment">// 打印结果：1308888****</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="大小写转换："><a href="#大小写转换：" class="headerlink" title="大小写转换："></a>大小写转换：</h3><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> str = <span class="string">&#x27;abcdEFG&#x27;</span>;</span><br><span class="line"><span class="comment">//转换成小写</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(str.<span class="title function_">toLowerCase</span>());</span><br><span class="line"></span><br><span class="line"><span class="comment">//转换成大写</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(str.<span class="title function_">toUpperCase</span>());</span><br></pre></td></tr></table></figure>
+
+<h3 id="几个疑惑点解答："><a href="#几个疑惑点解答：" class="headerlink" title="几个疑惑点解答："></a>几个疑惑点解答：</h3><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> a = &#123;&#125;<span class="comment">//定义的是一个对象</span></span><br><span class="line"><span class="keyword">let</span> a = []<span class="comment">//才定义是一个数组</span></span><br><span class="line"><span class="keyword">for</span>(<span class="keyword">let</span> k <span class="keyword">in</span> a)<span class="comment">//是遍历对象的方法</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="内置数学函数："><a href="#内置数学函数：" class="headerlink" title="内置数学函数："></a>内置数学函数：</h3><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="title class_">Math</span>.<span class="title function_">abs</span>()<span class="comment">//绝对值，可以对传进来的字符串进行隐式转换</span></span><br><span class="line"><span class="title class_">Math</span>.<span class="title function_">random</span>()<span class="comment">//生成[0,1)的随机数</span></span><br><span class="line"></span><br><span class="line">如下图：生成 [x, y]之间的随机整数</span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">getRandom</span>(<span class="params">min,max</span>)&#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="title class_">Math</span>.<span class="title function_">floor</span>(<span class="title class_">Math</span>.<span class="title function_">random</span>()*(max-min+<span class="number">1</span>)+min)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">getRandom</span>(<span class="number">1</span>,<span class="number">10</span>))</span><br></pre></td></tr></table></figure>
+
+<h3 id="Date-对象："><a href="#Date-对象：" class="headerlink" title="Date()对象："></a>Date()对象：</h3><blockquote>
+<p>一定要注意，月份和日期是从0开始的</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>方法名</th>
+<th>含义</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>getFullYear()</td>
+<td>获取年份</td>
+<td></td>
+</tr>
+<tr>
+<td>getMonth()</td>
+<td>获取月： 0-11</td>
+<td>0代表一月</td>
+</tr>
+<tr>
+<td>getDate()</td>
+<td>获取日：1-31</td>
+<td>获取的是几号</td>
+</tr>
+<tr>
+<td>getDay()</td>
+<td>获取星期：0-6</td>
+<td>0代表周日，1代表周一</td>
+</tr>
+<tr>
+<td>getHours()</td>
+<td>获取小时：0-23</td>
+<td></td>
+</tr>
+<tr>
+<td>getMinutes()</td>
+<td>获取分钟：0-59</td>
+<td></td>
+</tr>
+<tr>
+<td>getSeconds()</td>
+<td>获取秒：0-59</td>
+<td></td>
+</tr>
+<tr>
+<td>getMilliseconds()</td>
+<td>获取毫秒</td>
+<td>1s &#x3D; 1000ms</td>
+</tr>
+</tbody></table>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> now = <span class="keyword">new</span> <span class="title class_">Date</span>();</span><br><span class="line"></span><br><span class="line"><span class="comment">//制作星期几的中文显示</span></span><br><span class="line"><span class="keyword">const</span> day = now.<span class="title function_">getDay</span>(); <span class="comment">// 获取星期：0-6</span></span><br><span class="line"><span class="keyword">const</span> weekArr = [<span class="string">&quot;星期日&quot;</span>, <span class="string">&quot;星期一&quot;</span>, <span class="string">&quot;星期二&quot;</span>, <span class="string">&quot;星期三&quot;</span>, <span class="string">&quot;星期四&quot;</span>, <span class="string">&quot;星期五&quot;</span>, <span class="string">&quot;星期六&quot;</span>];</span><br><span class="line"><span class="comment">// 💡应用：0代表周日，正好对应数组索引0</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&quot;今天是：&quot;</span> + weekArr[day]);</span><br><span class="line"></span><br><span class="line"><span class="comment">//获取月份要加1</span></span><br><span class="line"><span class="keyword">const</span> month = now.<span class="title function_">getMonth</span>() + <span class="number">1</span>;</span><br></pre></td></tr></table></figure>
+
+<h2 id="数组："><a href="#数组：" class="headerlink" title="数组："></a>数组：</h2><h3 id="数组解构："><a href="#数组解构：" class="headerlink" title="数组解构："></a>数组解构：</h3><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> [a, b, c] = [<span class="number">1</span>, <span class="number">2</span>, [<span class="number">3</span>, <span class="number">4</span>]];</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(a); <span class="comment">// 1</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(b); <span class="comment">// 2</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(c); <span class="comment">// [3, 4]</span></span><br><span class="line"></span><br><span class="line"><span class="comment">//在进行赋值之前，可以给左边的变量设定默认值</span></span><br><span class="line"><span class="keyword">let</span> [a, b = <span class="number">3</span>, c = <span class="number">4</span>] = [<span class="number">1</span>, <span class="number">2</span>];</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(a); <span class="comment">// 1</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(b); <span class="comment">// 2。默认值被覆盖。</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(c); <span class="comment">// 4。继续保持默认值。</span></span><br><span class="line"></span><br><span class="line"><span class="comment">//使用拓展运算符打包剩余数据：</span></span><br><span class="line"><span class="keyword">let</span> [a, ...b] = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(a); <span class="comment">// 1</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(b); <span class="comment">// [2, 3]</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="数组元素的删除和添加："><a href="#数组元素的删除和添加：" class="headerlink" title="数组元素的删除和添加："></a>数组元素的删除和添加：</h3><p><code>push()</code>：向数组的最后插入一个或多个元素，返回结果为新数组的长度。会改变原数组，因为原数组变成了新数组。（返回的是新长度）</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> arr = [<span class="string">&#x27;王一&#x27;</span>, <span class="string">&#x27;王二&#x27;</span>, <span class="string">&#x27;王三&#x27;</span>];</span><br><span class="line"></span><br><span class="line"><span class="keyword">var</span> result1 = arr.<span class="title function_">push</span>(<span class="string">&#x27;王四&#x27;</span>); <span class="comment">// 末尾插入一个元素</span></span><br><span class="line"><span class="keyword">var</span> result2 = arr.<span class="title function_">push</span>(<span class="string">&#x27;王五&#x27;</span>, <span class="string">&#x27;王六&#x27;</span>); <span class="comment">// 末尾插入多个元素</span></span><br><span class="line"></span><br><span class="line"><span class="comment">//JSON.stringify()是将数组转换为字符串进行打印</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title class_">JSON</span>.<span class="title function_">stringify</span>(arr)); <span class="comment">// 打印结果：[&quot;王一&quot;,&quot;王二&quot;,&quot;王三&quot;,&quot;王四&quot;,&quot;王五&quot;,&quot;王六&quot;]</span></span><br><span class="line"></span><br><span class="line"><span class="comment">//注意打印结果，返回的不是数组，而是数组的长度</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(result1); <span class="comment">// 打印结果：4</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(result2); <span class="comment">// 打印结果：6</span></span><br></pre></td></tr></table></figure>
+
+<p><code>pop()</code>：删除数组中的最后一个元素，返回结果为被删除的元素。（返回的是被弹出删除的数字）</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> arr = [<span class="string">&#x27;王一&#x27;</span>, <span class="string">&#x27;王二&#x27;</span>, <span class="string">&#x27;王三&#x27;</span>];</span><br><span class="line"><span class="keyword">var</span> result1 = arr.<span class="title function_">pop</span>();</span><br><span class="line"></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title class_">JSON</span>.<span class="title function_">stringify</span>(arr)); <span class="comment">// 打印结果：[&quot;王一&quot;,&quot;王二&quot;]</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(result1); <span class="comment">// 打印结果：王三</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="将伪数组转换为真数组："><a href="#将伪数组转换为真数组：" class="headerlink" title="将伪数组转换为真数组："></a>将伪数组转换为真数组：</h3><p>Array.from(lis，callback)，第二个参数是回调函数</p>
+<blockquote>
+<p>const result &#x3D; Array.from(lis, item &#x3D;&gt; Number(item.innerText)).reverse();</p>
+</blockquote>
+<ol>
+<li>什么是伪数组：有索引值0，1，可以获取长度length，但是不能调用有关数组的方法。</li>
+</ol>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">sum</span>(<span class="params"></span>) &#123;</span><br><span class="line">    <span class="comment">// 这里的 arguments 是一个伪数组，其arguments本身是函数内部自带的，包含了所有传进来的参数。</span></span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="variable language_">arguments</span> <span class="keyword">instanceof</span> <span class="title class_">Array</span>); <span class="comment">// false (它不是真数组)</span></span><br><span class="line"></span><br><span class="line">    <span class="comment">// ❌报错示范：</span></span><br><span class="line">    <span class="comment">// arguments.push(10); // 会报错！因为伪数组没这方法</span></span><br><span class="line"></span><br><span class="line">    <span class="comment">// ✅ 【核心操作】转换为真数组</span></span><br><span class="line">    <span class="keyword">const</span> realArray = <span class="title class_">Array</span>.<span class="title function_">from</span>(<span class="variable language_">arguments</span>);</span><br><span class="line">    </span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(realArray <span class="keyword">instanceof</span> <span class="title class_">Array</span>); <span class="comment">// true (变身成功！)</span></span><br><span class="line"></span><br><span class="line">    <span class="comment">// 既然成了真数组，就可以用强大的 API 了</span></span><br><span class="line">    <span class="comment">// 比如：使用 reduce 进行求和</span></span><br><span class="line">    <span class="keyword">return</span> realArray.<span class="title function_">reduce</span>(<span class="function">(<span class="params">prev, curr</span>) =&gt;</span> prev + curr, <span class="number">0</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title function_">sum</span>(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>)); <span class="comment">// 结果：6</span></span><br></pre></td></tr></table></figure>
+
+<ol>
+<li>还有网页dom元素也是也是伪数组</li>
+</ol>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 获取的是伪数组 NodeList</span></span><br><span class="line"><span class="keyword">const</span> lis = <span class="variable language_">document</span>.<span class="title function_">querySelectorAll</span>(<span class="string">&#x27;li&#x27;</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// ❌ 错误做法：</span></span><br><span class="line"><span class="comment">// lis.pop(); // 报错！伪数组不能弹出元素</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// ✅ 正确做法：利用 Array.from 转换</span></span><br><span class="line"><span class="keyword">const</span> liArray = <span class="title class_">Array</span>.<span class="title function_">from</span>(lis);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 现在可以尽情使用数组 API 了</span></span><br><span class="line">liArray.<span class="title function_">forEach</span>(<span class="function"><span class="params">li</span> =&gt;</span> &#123;</span><br><span class="line">    li.<span class="property">innerText</span> += <span class="string">&#x27;★&#x27;</span>;</span><br><span class="line">&#125;);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 甚至可以用 pop() 移除最后一个元素的显示</span></span><br><span class="line"><span class="keyword">const</span> lastOne = liArray.<span class="title function_">pop</span>();</span><br><span class="line">lastOne.<span class="property">style</span>.<span class="property">color</span> = <span class="string">&#x27;red&#x27;</span>;</span><br></pre></td></tr></table></figure>
+
+<h3 id="indexOf-和-lastIndexOf-：获取元素的索引："><a href="#indexOf-和-lastIndexOf-：获取元素的索引：" class="headerlink" title="indexOf() 和 lastIndexOf()：获取元素的索引："></a>indexOf() 和 lastIndexOf()：获取元素的索引：</h3><blockquote>
+<p><code>indexOf()</code>在检索时，是严格类型约束，类似于<code>===</code>。</p>
+</blockquote>
+<p>也就是说不会进行隐式转换</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> arr = [<span class="string">&#x27;1&#x27;</span>, <span class="string">&#x27;2&#x27;</span>, <span class="string">&#x27;3&#x27;</span>, <span class="string">&#x27;4&#x27;</span>, <span class="string">&#x27;5&#x27;</span>];</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(arr.<span class="title function_">indexOf</span>(<span class="number">2</span>));<span class="comment">//结果是-1，即找不到</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="forEach-item-index-arr"><a href="#forEach-item-index-arr" class="headerlink" title="forEach(item,index,arr):"></a>forEach(item,index,arr):</h3><p>回调函数中传递三个参数：</p>
+<ul>
+<li>参数1：当前正在遍历的元素</li>
+<li>参数2：当前正在遍历的元素的索引</li>
+<li>参数3：正在遍历的数组</li>
+</ul>
+<blockquote>
+<p>数组是引用数据类型，存储的是地址，与基本数据类型不一样，如果你直接修改对应值的话，地址不变，那么你是无法修改的，但是你可以通过.操作符对对象中的某一项进行修改，修改的是地址值，数值会发生改变。</p>
+</blockquote>
+<blockquote>
+<p>如果我想修改数组中的值，那么就要进行index索引进行赋值</p>
+</blockquote>
+<p>1. </p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//在原有的数据上进行操作</span></span><br><span class="line"><span class="keyword">const</span> number = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]</span><br><span class="line"></span><br><span class="line">number.<span class="title function_">forEach</span>(<span class="function">(<span class="params">item, index, arr</span>) =&gt;</span> &#123;</span><br><span class="line">arr[index] = arr[index] * <span class="number">3</span></span><br><span class="line">&#125;)</span><br><span class="line"></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(number);</span><br><span class="line"></span><br><span class="line"><span class="comment">//也可以用map来运算(返回的是一个新值)</span></span><br><span class="line"><span class="keyword">let</span> newNumber = number.<span class="title function_">map</span>(<span class="function"><span class="params">item</span> =&gt;</span> item * <span class="number">3</span>)</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(newNumber);</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://raw.githubusercontent.com/lian-zhao-8848/image/main/20260212190641881.png" alt="img"></p>
+<p>1. </p>
+<figure class="highlight typescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> <span class="built_in">object</span> = [</span><br><span class="line">     &#123; <span class="attr">name</span>: <span class="string">&#x27;锚链走&#x27;</span>, <span class="attr">age</span>: <span class="string">&#x27;19&#x27;</span> &#125;,</span><br><span class="line">     &#123; <span class="attr">name</span>: <span class="string">&#x27;woain&#x27;</span>, <span class="attr">age</span>: <span class="string">&#x27;90&#x27;</span> &#125;</span><br><span class="line">   ]</span><br><span class="line">   <span class="built_in">object</span>.<span class="title function_">forEach</span>(<span class="function">(<span class="params">item, index, arr</span>) =&gt;</span> &#123;</span><br><span class="line">     arr[index] = &#123;</span><br><span class="line">       <span class="attr">name</span>: <span class="string">&#x27;小明&#x27;</span>,</span><br><span class="line">       <span class="attr">age</span>: <span class="string">&#x27;89&#x27;</span></span><br><span class="line">     &#125;</span><br><span class="line">   &#125;)</span><br><span class="line">   <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="built_in">object</span>)</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://raw.githubusercontent.com/lian-zhao-8848/image/main/20260212190641874.png" alt="img"></p>
+<p>1. </p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> obj = [</span><br><span class="line">      &#123; <span class="attr">name</span>: <span class="string">&#x27;锚链走&#x27;</span>, <span class="attr">age</span>: <span class="string">&#x27;19&#x27;</span> &#125;,</span><br><span class="line">      &#123; <span class="attr">name</span>: <span class="string">&#x27;woain&#x27;</span>, <span class="attr">age</span>: <span class="string">&#x27;90&#x27;</span> &#125;</span><br><span class="line">    ]</span><br><span class="line"></span><br><span class="line">    obj.<span class="title function_">forEach</span>(<span class="function">(<span class="params">item, index, arr</span>) =&gt;</span> &#123;</span><br><span class="line">      arr[index].<span class="property">name</span> = <span class="string">&#x27;我是小白&#x27;</span></span><br><span class="line">    &#125;)</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(obj);    </span><br></pre></td></tr></table></figure>
+
+<p><img src="https://raw.githubusercontent.com/lian-zhao-8848/image/main/20260212190812570.png" alt="img"></p>
+<h3 id="map集合："><a href="#map集合：" class="headerlink" title="map集合："></a>map集合：</h3><blockquote>
+<p>是可以返回一个新的数组，可以对返回的值进行链式调用。</p>
+</blockquote>
+<ul>
+<li>map一定要写return(但是箭头函数可以简写在一行的时候就可以省略这个return)，或者用一个新的参数来接收，如果没有return那么就返回undefined。</li>
+</ul>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> salary = [<span class="number">4000</span>, <span class="number">7000</span>, <span class="number">3000</span>, <span class="number">5000</span>];</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> result = salary</span><br><span class="line">  .<span class="title function_">map</span>(<span class="function"><span class="params">item</span> =&gt;</span> item * <span class="number">1.1</span>)           <span class="comment">// 第一步：涨薪，返回新数组 [4400, 7700, 3300, 5500]</span></span><br><span class="line">  .<span class="title function_">filter</span>(<span class="function"><span class="params">item</span> =&gt;</span> item &gt; <span class="number">5000</span>)       <span class="comment">// 第二步：过滤，返回新数组 [7700, 5500]</span></span><br><span class="line">  .<span class="title function_">sort</span>(<span class="function">(<span class="params">a, b</span>) =&gt;</span> b - a);            <span class="comment">// 第三步：降序排列，返回 [7700, 5500]</span></span><br><span class="line"></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(result); <span class="comment">// [7700, 5500]</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="filter："><a href="#filter：" class="headerlink" title="filter："></a>filter：</h3><blockquote>
+<p>返回的是布尔值，从数组中筛选出来满足条件的值进行返回</p>
+</blockquote>
+<p>return语句也就代表着选择的结束，要注意循环的位置，如果是在if-else语句中，那么就可以起到筛选的作用，满足条件的return出去，不满足条件的接着执行代码。</p>
+<h3 id="Splice"><a href="#Splice" class="headerlink" title="Splice:"></a>Splice:</h3><p>使用splice删除数组的时候，因为js是紧密数组，当我删除一个元素的时候，其余元素会进行补位，如果不进行补位的话，那么删除的元素会变成undefined，那么我在删除数组的时候可能会漏掉一些。</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> arr = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">2</span>, <span class="number">3</span>];</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i &lt; arr.<span class="property">length</span>; i++) &#123;</span><br><span class="line">    <span class="keyword">if</span> (arr[i] === <span class="number">2</span>) &#123;</span><br><span class="line">        arr.<span class="title function_">splice</span>(i, <span class="number">1</span>); <span class="comment">// 发现 2，删除它</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(arr); <span class="comment">// 结果竟然是 [1, 2, 3]！漏掉了一个 2</span></span><br><span class="line"></span><br><span class="line"><span class="comment">//解决办法一：</span></span><br><span class="line">  <span class="keyword">if</span> (arr[i] === <span class="number">2</span>) &#123;</span><br><span class="line">        arr.<span class="title function_">splice</span>(i, <span class="number">1</span>); <span class="comment">// 发现 2，删除它</span></span><br><span class="line">        i--<span class="comment">//删除的时候元素进行补位的同时我的索引值再往后</span></span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line"><span class="comment">//解决办法二：</span></span><br><span class="line">    <span class="keyword">for</span> (<span class="keyword">let</span> i = arr.<span class="property">length</span> - <span class="number">1</span>; i &gt;= <span class="number">0</span>; i--) &#123;</span><br><span class="line">        <span class="keyword">if</span> (arr[i] === <span class="number">2</span>) &#123;</span><br><span class="line">            arr.<span class="title function_">splice</span>(i, <span class="number">1</span>); <span class="comment">// 删除了也不怕，前面的元素索引没变</span></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="函数："><a href="#函数：" class="headerlink" title="函数："></a>函数：</h2><h3 id="形参和实参："><a href="#形参和实参：" class="headerlink" title="形参和实参："></a>形参和实参：</h3><p>形式参数：不是真的参数，只是代表我的接受我传递的实际参数。</p>
+<p>实参：就是我的传值</p>
+<blockquote>
+<p>注意他们的个数问题，最好是要一样。</p>
+<p>如果实参个数小，没有影响，即就是我的多余实参没有传值进入罢了。</p>
+<p>但是一旦形参少了，没有接收到的值会变成undefined，那么在运算的时候结果会变成NaN。</p>
+</blockquote>
+<p>对于…操作符：</p>
+<ol>
+<li><strong>在形参里叫“剩余参数”</strong>：负责<strong>打包</strong>。把散装的参数收纳成一个<strong>真数组</strong>。</li>
+</ol>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(...[<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>])</span><br><span class="line"></span><br><span class="line">相当于 <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>)。</span><br></pre></td></tr></table></figure>
+
+<ol>
+<li><strong>在实参里叫“展开运算符”</strong>：负责<strong>拆散</strong>。把数组拆开成散装的参数。</li>
+</ol>
+<p><strong>优势</strong>：彻底取代 <code>arguments</code>。</p>
+<ul>
+<li>支持箭头函数。</li>
+<li>原生就是真数组，直接链式调用 <code>map/filter/reduce</code>。</li>
+</ul>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">sum</span>(<span class="params">...args</span>) &#123;</span><br><span class="line">        ...</span><br><span class="line">  &#125; </span><br><span class="line"> 把传进来的 <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span> 打包成 [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>]。</span><br><span class="line"> </span><br><span class="line"> <span class="comment">//剩余参数...args取代了arguments伪数组</span></span><br><span class="line"> <span class="keyword">function</span> <span class="title function_">demo</span>(<span class="params">...args</span>) &#123;</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(args <span class="keyword">instanceof</span> <span class="title class_">Array</span>); <span class="comment">// true</span></span><br><span class="line">    <span class="comment">// 它直接可以点出所有 API，不需要 Array.from()</span></span><br><span class="line">    <span class="keyword">return</span> args.<span class="title function_">map</span>(<span class="function"><span class="params">item</span> =&gt;</span> item * <span class="number">2</span>); </span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="立即执行函数："><a href="#立即执行函数：" class="headerlink" title="立即执行函数："></a>立即执行函数：</h3><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> arr = [];</span><br><span class="line"><span class="keyword">for</span> (<span class="keyword">var</span> i = <span class="number">0</span>; i &lt; <span class="number">5</span>; i++) &#123;</span><br><span class="line">  arr.<span class="title function_">push</span>(<span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(i);</span><br><span class="line">  &#125;);</span><br><span class="line">&#125;</span><br><span class="line">arr[<span class="number">2</span>](); <span class="comment">// 打印5</span></span><br><span class="line"><span class="comment">//var声明没有块级作用域，而是全局作用域，整个循环只有一个i，因为push的是函数方法，log打印还没有执行，i就从0变化到5了。</span></span><br><span class="line"><span class="comment">//而我使用let就拥有了局部作用域，每次创建一个新的i值。</span></span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>当我使用立即执行函数</li>
+</ul>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> arr = [];</span><br><span class="line"><span class="keyword">for</span> (<span class="keyword">var</span> i = <span class="number">0</span>; i &lt; <span class="number">5</span>; i++) &#123;</span><br><span class="line">  (<span class="keyword">function</span> (<span class="params">j</span>) &#123;</span><br><span class="line">    arr.<span class="title function_">push</span>(<span class="keyword">function</span> (<span class="params"></span>) &#123;</span><br><span class="line">      <span class="variable language_">console</span>.<span class="title function_">log</span>(j);</span><br><span class="line">    &#125;);</span><br><span class="line">  &#125;)(i);</span><br><span class="line">&#125;</span><br><span class="line">arr[<span class="number">2</span>](); <span class="comment">// 打印2</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="this指向："><a href="#this指向：" class="headerlink" title="this指向："></a>this指向：</h2><blockquote>
+<p>其中call和apply是立即执行的，bind需要调用才能执行</p>
+</blockquote>
+<h3 id="call"><a href="#call" class="headerlink" title="call():"></a>call():</h3><p>call() 方法的作用：可以调用一个函数，与此同时，它还可以改变这个函数内部的 this 指向。</p>
+<p>call() 方法的另一个应用：可以实现继承。之所以能实现继承，其实是利用了上面的作用。</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//语法</span></span><br><span class="line">fn1.<span class="title function_">call</span>(想要将<span class="variable language_">this</span>指向哪里, 函数实参<span class="number">1</span>, 函数实参<span class="number">2</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">//继承举例</span></span><br><span class="line"><span class="comment">// 给 Father 增加 name 和 age 属性</span></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">Father</span>(<span class="params">myName, myAge</span>) &#123;</span><br><span class="line">    <span class="variable language_">this</span>.<span class="property">name</span> = myName;</span><br><span class="line">    <span class="variable language_">this</span>.<span class="property">age</span> = myAge;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">function</span> <span class="title function_">Son</span>(<span class="params">myName, myAge</span>) &#123;</span><br><span class="line">    <span class="comment">// 通过这一步，将 father 里面的 this 修改为 Son 里面的 this；</span></span><br><span class="line">    <span class="title class_">Father</span>.<span class="title function_">call</span>(<span class="variable language_">this</span>, myName, myAge);</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">//new会创建一个新的空对象</span></span><br><span class="line"><span class="keyword">const</span> son1 = <span class="keyword">new</span> <span class="title class_">Son</span>(<span class="string">&#x27;千古壹号&#x27;</span>, <span class="number">28</span>);</span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title class_">JSON</span>.<span class="title function_">stringify</span>(son1));</span><br></pre></td></tr></table></figure>
+
+<h3 id="apply-方法"><a href="#apply-方法" class="headerlink" title="apply() 方法"></a>apply() 方法</h3><blockquote>
+<p>需要传递数组，apply是一个拆箱的过程，是将数组拆成一个一个的数字</p>
+</blockquote>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//语法</span></span><br><span class="line">fn1.<span class="title function_">apply</span>(想要将<span class="variable language_">this</span>指向哪里, [函数实参<span class="number">1</span>, 函数实参<span class="number">2</span>]);</span><br><span class="line"></span><br><span class="line"><span class="comment">//这样的目的就是，Math.max方法只认数字，不认数组，通过这样的方法可以对数组进行求值</span></span><br><span class="line"><span class="keyword">const</span> arr1 = [<span class="number">3</span>, <span class="number">7</span>, <span class="number">10</span>, <span class="number">8</span>];</span><br><span class="line"><span class="comment">// 下面这一行代码的目的，无需改变 this 指向，所以：第一个参数填 null，或者填 Math，或者填 this 都可以。严格模式中，不让填null。</span></span><br><span class="line"><span class="keyword">const</span> maxValue = <span class="title class_">Math</span>.<span class="property">max</span>.<span class="title function_">apply</span>(<span class="title class_">Math</span>, arr1); <span class="comment">// 求数组 arr1 中元素的最大值</span></span><br><span class="line"><span class="comment">//等价于：这样不就传递的是数组吗？</span></span><br><span class="line"><span class="keyword">const</span> maxValue = <span class="title class_">Math</span>.<span class="property">max</span>.<span class="title function_">apply</span>(<span class="title class_">Math</span>,[<span class="number">3</span>, <span class="number">7</span>, <span class="number">10</span>, <span class="number">8</span>] ); </span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(maxValue);</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> minValue = <span class="title class_">Math</span>.<span class="property">min</span>.<span class="title function_">apply</span>(<span class="title class_">Math</span>, arr1); <span class="comment">// 求数组 arr1 中元素的最小值</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(minValue);</span><br></pre></td></tr></table></figure>
+
+<h3 id="bind-方法"><a href="#bind-方法" class="headerlink" title="bind() 方法"></a>bind() 方法</h3><p>不会立即执行，返回的是一个函数，我必须要调用才行。</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> person = &#123;</span><br><span class="line">  <span class="attr">name</span>: <span class="string">&quot;张三&quot;</span>,</span><br><span class="line">  <span class="attr">sayHi</span>: <span class="keyword">function</span>(<span class="params"></span>) &#123;</span><br><span class="line">      <span class="comment">//this指向person对象</span></span><br><span class="line">      </span><br><span class="line">    <span class="keyword">const</span> innerFunc = <span class="keyword">function</span>(<span class="params"></span>) &#123;</span><br><span class="line">      <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&quot;你好，我是&quot;</span> + <span class="variable language_">this</span>.<span class="property">name</span>);</span><br><span class="line">    &#125;;</span><br><span class="line"></span><br><span class="line">    <span class="comment">//如果不修改this指向，我在执行setTimeout的时候，this会指向全局对象window</span></span><br><span class="line">    <span class="keyword">const</span> boundFunc = innerFunc.<span class="title function_">bind</span>(<span class="variable language_">this</span>); </span><br><span class="line">    <span class="built_in">setTimeout</span>(boundFunc, <span class="number">1000</span>);</span><br><span class="line">  &#125;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line">person.<span class="title function_">sayHi</span>();</span><br></pre></td></tr></table></figure>
+
+<h2 id="闭包：（内部函数-所引用的外部变量）"><a href="#闭包：（内部函数-所引用的外部变量）" class="headerlink" title="闭包：（内部函数+所引用的外部变量）"></a>闭包：（内部函数+所引用的外部变量）</h2><p>闭包是为了解决全局变量数据，会被修改，进行数据的私有化。（执行完变量并不会被释放，所以会造成内存泄露，可以手动释放赋值null即可）</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">createCheckTemp</span>(<span class="params">standardTemp</span>) &#123;</span><br><span class="line">  <span class="comment">// 形参 n 表示具体学生的分数</span></span><br><span class="line"> <span class="keyword">return</span>  <span class="keyword">function</span> <span class="title function_">checkTemp</span>(<span class="params">n</span>) &#123;</span><br><span class="line">    <span class="keyword">if</span> (n &gt;= standardTemp) &#123;</span><br><span class="line">      <span class="title function_">alert</span>(<span class="string">&#x27;成绩合格&#x27;</span>);</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">      <span class="title function_">alert</span>(<span class="string">&#x27;成绩不合格&#x27;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;</span><br><span class="line"> </span><br><span class="line"><span class="comment">// 创建一个 checkStandard_A 函数，它以60分为合格线</span></span><br><span class="line"><span class="keyword">var</span> checkStandard_A = <span class="title function_">createCheckTemp</span>(<span class="number">60</span>);</span><br><span class="line"><span class="comment">// 再创建一个 checkStandard_B 函数，它以70分为合格线</span></span><br><span class="line"><span class="keyword">var</span> checkStandard_B = <span class="title function_">createCheckTemp</span>(<span class="number">70</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 调用函数</span></span><br><span class="line"><span class="title function_">checkStandard_A</span>(<span class="number">65</span>); <span class="comment">// 成绩合格</span></span><br><span class="line"><span class="title function_">checkStandard_B</span>(<span class="number">65</span>); <span class="comment">// 成绩不合格</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="深拷贝和浅拷贝："><a href="#深拷贝和浅拷贝：" class="headerlink" title="深拷贝和浅拷贝："></a>深拷贝和浅拷贝：</h2><h3 id="浅拷贝：（只赋值第一层属性，如果是基本数据类型，是值传递，如果是引用数据类型就是址传递，即就是内存地址）"><a href="#浅拷贝：（只赋值第一层属性，如果是基本数据类型，是值传递，如果是引用数据类型就是址传递，即就是内存地址）" class="headerlink" title="浅拷贝：（只赋值第一层属性，如果是基本数据类型，是值传递，如果是引用数据类型就是址传递，即就是内存地址）"></a>浅拷贝：（只赋值第一层属性，如果是基本数据类型，是值传递，如果是引用数据类型就是址传递，即就是内存地址）</h3><blockquote>
+<h3 id="Object-assgin-方法用的最多："><a href="#Object-assgin-方法用的最多：" class="headerlink" title="Object.assgin() 方法用的最多："></a>Object.assgin() 方法用的最多：</h3></blockquote>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 语法1</span></span><br><span class="line">obj2 = <span class="title class_">Object</span>.<span class="title function_">assgin</span>(obj2, obj1);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 语法2</span></span><br><span class="line"><span class="title class_">Object</span>.<span class="title function_">assign</span>(目标对象, 源对象<span class="number">1</span>, 源对象<span class="number">2.</span>..);</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>其中浅拷贝的方法：</li>
+</ul>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> myObj = &#123;</span><br><span class="line">    <span class="attr">name</span>: <span class="string">&#x27;qianguyihao&#x27;</span>,</span><br><span class="line">    <span class="attr">age</span>: <span class="number">28</span>,</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 【写法1】浅拷贝：把 myObj 拷贝给 obj1(会修改原有的obj1)</span></span><br><span class="line"><span class="keyword">const</span> obj1 = &#123;&#125;;</span><br><span class="line"><span class="title class_">Object</span>.<span class="title function_">assign</span>(obj1, myObj);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 【写法2】浅拷贝：把 myObj 拷贝给 obj2（直接创建一个新的对象）</span></span><br><span class="line"><span class="keyword">const</span> obj2 = <span class="title class_">Object</span>.<span class="title function_">assign</span>(&#123;&#125;, myObj);</span><br><span class="line"></span><br><span class="line"><span class="comment">// 【写法3】浅拷贝：把 myObj 拷贝给 obj31。注意，这里的 obj31 和 obj32 其实是等价的，他们指向了同一个内存地址</span></span><br><span class="line"><span class="keyword">const</span> obj31 = &#123;&#125;;</span><br><span class="line"><span class="keyword">const</span> obj32 = <span class="title class_">Object</span>.<span class="title function_">assign</span>(obj31, myObj);</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>很重要！</p>
+</blockquote>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> obj1 = &#123;</span><br><span class="line">    <span class="attr">name</span>: <span class="string">&#x27;qianguyihao&#x27;</span>,</span><br><span class="line">    <span class="attr">age</span>: <span class="number">28</span>,</span><br><span class="line">    <span class="attr">desc</span>: <span class="string">&#x27;hello world&#x27;</span>,</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> obj2 = &#123;</span><br><span class="line">    <span class="attr">name</span>: <span class="string">&#x27;许嵩&#x27;</span>,</span><br><span class="line">    <span class="attr">sex</span>: <span class="string">&#x27;男&#x27;</span>,</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 浅拷贝：把 obj1 赋值给 obj2。这一行，是关键代码。这行代码的返回值也是 obj2</span></span><br><span class="line"><span class="title class_">Object</span>.<span class="title function_">assign</span>(obj2, obj1);</span><br><span class="line"></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="title class_">JSON</span>.<span class="title function_">stringify</span>(obj2));</span><br></pre></td></tr></table></figure>
+
+<h3 id="深拷贝："><a href="#深拷贝：" class="headerlink" title="深拷贝："></a>深拷贝：</h3><blockquote>
+<p>structuredClone(obj2, obj1);</p>
+</blockquote>
+<p>在深拷贝中，如果我修改obj2的值，不会影响obj1里面的值。</p>
+<ul>
+<li>总结：</li>
+</ul>
+<p><strong>遇简单类型则“赋值”</strong>：因为基本数据类型在内存中是按值传递的，改一个不会影响另一个。</p>
+<p><strong>遇复杂类型则“开辟新空间并递归”</strong>：这是为了打破“引用关系”。而复杂数据类型是按照址传递的。</p>
+<h2 id="jQurey："><a href="#jQurey：" class="headerlink" title="jQurey："></a>jQurey：</h2><ul>
+<li>其中$是一个函数，和jQuery是等价的（为了解决不同浏览器的获取元素方法不同的问题）</li>
+</ul>
+<p><img src="https://raw.githubusercontent.com/lian-zhao-8848/image/main/20260212190821523.png" alt="img"></p>
+<h2 id="let-var-const"><a href="#let-var-const" class="headerlink" title="let,var,const:"></a>let,var,const:</h2><ul>
+<li>let和const是ES6新增的</li>
+<li>var是一个全局变量，而let和const是一个块级变量，主要体现在for循环中（解决办法可以用立即执行函数和let块级作用域声明）</li>
+</ul>
+<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;!DOCTYPE <span class="keyword">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">html</span> <span class="attr">lang</span>=<span class="string">&quot;&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">head</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">meta</span> /&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">meta</span> /&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">meta</span> /&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">title</span>&gt;</span>Document<span class="tag">&lt;/<span class="name">title</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">head</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">body</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;button&quot;</span> <span class="attr">value</span>=<span class="string">&quot;aa&quot;</span> /&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;button&quot;</span> <span class="attr">value</span>=<span class="string">&quot;bb&quot;</span> /&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;button&quot;</span> <span class="attr">value</span>=<span class="string">&quot;cc&quot;</span> /&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;button&quot;</span> <span class="attr">value</span>=<span class="string">&quot;dd&quot;</span> /&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">            <span class="keyword">var</span> myBtn = <span class="variable language_">document</span>.<span class="title function_">getElementsByTagName</span>(<span class="string">&#x27;input&#x27;</span>);</span></span><br><span class="line"><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">            <span class="keyword">for</span> (<span class="keyword">var</span> i = <span class="number">0</span>; i &lt; myBtn.<span class="property">length</span>; i++) &#123;</span></span><br><span class="line"><span class="language-javascript">                myBtn[i].<span class="property">onclick</span> = <span class="keyword">function</span> (<span class="params"></span>) &#123;</span></span><br><span class="line"><span class="language-javascript">                    <span class="title function_">alert</span>(i);</span></span><br><span class="line"><span class="language-javascript">                &#125;;</span></span><br><span class="line"><span class="language-javascript">            &#125;</span></span><br><span class="line"><span class="language-javascript">        </span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">body</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">html</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="暂时性死区："><a href="#暂时性死区：" class="headerlink" title="暂时性死区："></a>暂时性死区：</h3><p>对于let和const，强制先声明后使用。</p>
+<h2 id="解构赋值"><a href="#解构赋值" class="headerlink" title="解构赋值:"></a>解构赋值:</h2><blockquote>
+<p>let [a, b, c] &#x3D; [1, 2, 3];</p>
+</blockquote>
+<p>对于解构赋值，如果在左边都有默认值的情况下，赋值undefined，仍为默认值，而赋值null，那么就会null</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">    <span class="keyword">let</span> [a, b = <span class="string">&#x27;qianguyihao&#x27;</span>] = [<span class="string">&#x27;千古壹号&#x27;</span>, <span class="literal">undefined</span>];</span><br><span class="line">     <span class="comment">//b 虽然被赋值为 undefined，但是 b 会采用默认值</span></span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(a + <span class="string">&#x27;,&#x27;</span> + b); <span class="comment">//输出结果：千古壹号,qianguyihao</span></span><br><span class="line">&#125;</span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">let</span> [a, b = <span class="string">&#x27;qianguyihao&#x27;</span>] = [<span class="string">&#x27;千古壹号&#x27;</span>, <span class="literal">null</span>]; </span><br><span class="line">    <span class="comment">//b 被赋值为 null</span></span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(a + <span class="string">&#x27;,&#x27;</span> + b); <span class="comment">//输出结果：千古壹号,null</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="…操作符："><a href="#…操作符：" class="headerlink" title="…操作符："></a>…操作符：</h2><ol>
+<li>剩余参数：是用来接收的，剩余元素放到一个数组中的</li>
+<li>扩展运算符：浅拷贝（保证第一层数据会指向一个新的内存地址），不随原来数据的改变而改变。</li>
+</ol>
+<ul>
+<li>将数组拆成一个个的字符串。</li>
+</ul>
+<blockquote>
+<p>如果我想在一个对象中放入另一个对象，直接操作是不行的，这个时候我就需要用…操作符进行解构然后赋值，即就是：</p>
+</blockquote>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">const baseInfo <span class="operator">=</span> &#123; name: <span class="string">&#x27;张三&#x27;</span>, age: <span class="number">25</span> &#125;;</span><br><span class="line">const workInfo <span class="operator">=</span> &#123; job: <span class="string">&#x27;前端开发&#x27;</span>, salary: <span class="string">&#x27;15k&#x27;</span> &#125;;</span><br><span class="line"></span><br><span class="line"><span class="operator">/</span><span class="operator">/</span> 使用 ... 展开运算符</span><br><span class="line">const <span class="keyword">user</span> <span class="operator">=</span> &#123;</span><br><span class="line">  ...baseInfo,</span><br><span class="line">  ...workInfo,</span><br><span class="line">  city: <span class="string">&#x27;北京&#x27;</span> <span class="operator">/</span><span class="operator">/</span> 还可以顺便加个新属性</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line">console.<span class="built_in">log</span>(<span class="keyword">user</span>); </span><br><span class="line"><span class="operator">/</span><span class="operator">/</span> 输出: &#123; name: <span class="string">&#x27;张三&#x27;</span>, age: <span class="number">25</span>, job: <span class="string">&#x27;前端开发&#x27;</span>, salary: <span class="string">&#x27;15k&#x27;</span>, city: <span class="string">&#x27;北京&#x27;</span> &#125;</span><br></pre></td></tr></table></figure>
+<hr>
+<div class="note blue icon-padding flat"><i class="note-icon fas fa-link"></i><p><strong>参考资料</strong></p>
+<ul>
+<li>qianguyihao:  <a target="_blank" rel="noopener" href="https://github.com/qianguyihao">https://github.com/qianguyihao</a></li>
+<li>Web 教程:  <a target="_blank" rel="noopener" href="https://github.com/qianguyihao/Web">https://github.com/qianguyihao/Web</a></li>
+</ul>
+</div>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="http://39.96.115.101">lianzhao</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="http://39.96.115.101/2026/02/12/js/">http://39.96.115.101/2026/02/12/js/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="http://39.96.115.101" target="_blank">翔翔上的牙印</a>！</span></div></div><div class="tag_share"><div class="post-share"><div class="social-share" data-image="/img/head.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/02/12/vue2-3/" title="vue2/3"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">vue2/3</div></div><div class="info-2"><div class="info-item-1">Vue中有两种数据绑定： 单向数据绑定:数据只能从data流向页面，（即就是在Vue调试工具进行操作，页面的内容会改变 双向数据绑定:v-model 双向数据绑定只能用于表单数据元素上面（input,select）    基本指令：条件渲染  v-if v-else：指的是对于两个表单，把所有情况分为两种，显示一种。  列表渲染  v-for：条件渲染 v-for&#x3D;”(item,index) in list” :key&#x3D;’item.id’  :key &#x3D; “item.id”的作用是：唯一标识符，对于DOM元素每次不是重新渲染，而是尽可能地复用。（如果没有id属性的话，:key&#x3D;”index”）  v-model可以同步获取表单元素，例如表单的选中与否，都可以通过这个属性与之绑定。(双向绑定)   他有三个属性：   lazy：只有失去焦点或者是回车键才会触发  1&lt;input v-model.lazy=&quot;msg&quot;&gt;   number：将字符串转换为有效数字 trim输入首尾空格进行过滤（去掉首位空格，邮箱手机...</div></div></div></a><a class="pagination-related" href="/2026/02/12/css%E8%BF%9B%E9%98%B6/" title="css基础"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">css基础</div></div><div class="info-2"><div class="info-item-1">clip-path 属性的作用是：定义一个剪裁区域，只有在这个区域内的内容才会被显示，区域外的部分都会被“剪掉”变成透明。1234567.triangle &#123;      width: 200px;      height: 200px;      background: red;      /* 三个点：顶部中点(50% 0%)，右下角(100% 100%)，左下角(0% 100%) */      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);    &#125;  如图：   这个属性感觉不用记住 https://bennettfeely.com/clippy/访问这个网站，自己拖动出自己想要的图形，下方会自动生成代码，复制就行。  css布局属性：（1）display 确定元素的显示类型：  常见的块级元素：div h1 p ul li 常见的行内元素：span a b i  等标签是行内块标签，既能设置设置宽高，也能在一行排列，不独占一行。   block：块级元素。&#x2F;&#x2F;可以设置宽高，如果没有设...</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/head.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">lianzhao</div><div class="author-info-description">个人笔记</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">8</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">2</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/lian-zhao-8848"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9F%BA%E6%9C%AC%E8%A6%81%E6%B1%82%EF%BC%9A"><span class="toc-number">1.</span> <span class="toc-text">基本要求：</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#window-onload%EF%BC%9A%E5%85%88%E5%8A%A0%E8%BD%BD%EF%BC%8C%E6%9C%80%E5%90%8E%E6%89%A7%E8%A1%8C%EF%BC%9A"><span class="toc-number">1.0.1.</span> <span class="toc-text">window.onload：先加载，最后执行：</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AF%B9%E4%BA%8E%E5%BC%B9%E7%AA%97%EF%BC%9A"><span class="toc-number">1.0.2.</span> <span class="toc-text">对于弹窗：</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%BD%91%E9%A1%B5%E5%86%85%E5%AE%B9%E8%BE%93%E5%85%A5"><span class="toc-number">1.0.3.</span> <span class="toc-text">网页内容输入:</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B8%B8%E9%87%8F%E5%92%8C%E5%8F%98%E9%87%8F%EF%BC%9A"><span class="toc-number">1.1.</span> <span class="toc-text">常量和变量：</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9F%BA%E6%9C%AC%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%EF%BC%9A"><span class="toc-number">2.</span> <span class="toc-text">基本数据类型：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%88%E5%86%85%E5%AD%98%E5%92%8C%E5%A0%86%E5%86%85%E5%AD%98%EF%BC%9A"><span class="toc-number">2.1.</span> <span class="toc-text">栈内存和堆内存：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AD%97%E7%AC%A6%E4%B8%B2%EF%BC%9Astring"><span class="toc-number">2.2.</span> <span class="toc-text">字符串：string</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%BD%AC%E4%B9%89%E5%AD%97%E7%AC%A6%EF%BC%9A"><span class="toc-number">2.2.1.</span> <span class="toc-text">转义字符：</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%8B%BC%E6%8E%A5%EF%BC%9A"><span class="toc-number">2.2.2.</span> <span class="toc-text">字符串拼接：</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%9A%90%E5%BC%8F%E8%BD%AC%E6%8D%A2%EF%BC%9A"><span class="toc-number">2.3.</span> <span class="toc-text">隐式转换：</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%A8%A1%E6%9D%BF%E5%AD%97%E7%AC%A6%E4%B8%B2%EF%BC%9A%EF%BC%88%E5%BE%88%E5%B8%B8%E7%94%A8%EF%BC%89"><span class="toc-number">2.3.1.</span> <span class="toc-text">模板字符串：（很常用）</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E5%80%BC%E5%9E%8B-Number%EF%BC%9A"><span class="toc-number">2.4.</span> <span class="toc-text">数值型:Number：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%9E%E5%AD%97%E7%AC%A6%E5%92%8C%E5%8A%A0%E5%8F%B7%E7%9A%84%E5%8C%BA%E5%88%AB%EF%BC%9A"><span class="toc-number">2.5.</span> <span class="toc-text">连字符和加号的区别：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AF%B9%E4%BA%8EUndefined%E5%92%8Cnull%EF%BC%9A"><span class="toc-number">2.6.</span> <span class="toc-text">对于Undefined和null：</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%E7%9A%84%E8%BD%AC%E5%8C%96%EF%BC%9A"><span class="toc-number">3.</span> <span class="toc-text">数据类型的转化：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%98%BE%E5%BC%8F%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2"><span class="toc-number">3.1.</span> <span class="toc-text">显式类型转换:</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%9A%90%E5%BC%8F%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2%EF%BC%9A"><span class="toc-number">3.2.</span> <span class="toc-text">隐式类型转换：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BD%AC%E6%8D%A2%E4%B8%BAString%EF%BC%9A"><span class="toc-number">3.3.</span> <span class="toc-text">转换为String：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BD%AC%E6%8D%A2%E4%B8%BANumber%EF%BC%9A"><span class="toc-number">3.4.</span> <span class="toc-text">转换为Number：</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8number%EF%BC%88%EF%BC%89%E5%87%BD%E6%95%B0"><span class="toc-number">3.4.1.</span> <span class="toc-text">使用number（）函数</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#parseInt"><span class="toc-number">3.5.</span> <span class="toc-text">parseInt:</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%9A%90%E5%BC%8F%E8%BD%AC%E6%8D%A2%E7%B1%BB%E5%9E%8B%EF%BC%9A"><span class="toc-number">3.5.1.</span> <span class="toc-text">隐式转换类型：</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BD%AC%E6%8D%A2%E4%B8%BA%E5%B8%83%E5%B0%94%EF%BC%9A"><span class="toc-number">3.6.</span> <span class="toc-text">转换为布尔：</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8"><span class="toc-number">3.6.1.</span> <span class="toc-text">使用 !!</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%90%E7%AE%97%E7%AC%A6%EF%BC%9A"><span class="toc-number">4.</span> <span class="toc-text">运算符：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B9%82%E8%BF%90%E7%AE%97%EF%BC%9A"><span class="toc-number">4.1.</span> <span class="toc-text">幂运算：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B5%AE%E7%82%B9%E6%95%B0%EF%BC%9A"><span class="toc-number">4.2.</span> <span class="toc-text">浮点数：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%87%AA%E5%8A%A0%E8%BF%90%E7%AE%97%E7%AC%A6%EF%BC%9A"><span class="toc-number">4.3.</span> <span class="toc-text">自加运算符：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#typeof%EF%BC%9A"><span class="toc-number">4.4.</span> <span class="toc-text">typeof：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%9D%9E%E5%B8%83%E5%B0%94%E5%80%BC%E7%9A%84%E4%B8%8E%E6%88%96%E8%BF%90%E7%AE%97%E3%80%90%E9%87%8D%E8%A6%81%E3%80%91%EF%BC%9A"><span class="toc-number">4.5.</span> <span class="toc-text">非布尔值的与或运算【重要】：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%92%8C-%E5%8C%BA%E5%88%AB%EF%BC%9A"><span class="toc-number">4.6.</span> <span class="toc-text">&#x3D;&#x3D;&#x3D;和&#x3D;&#x3D;区别：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8D%95%E7%9B%AE%E8%BF%90%E7%AE%97%E7%AC%A6%E5%92%8C%E5%8F%8C%E7%9B%AE%E8%BF%90%E7%AE%97%E7%AC%A6%EF%BC%9A"><span class="toc-number">4.7.</span> <span class="toc-text">单目运算符和双目运算符：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#break%E5%92%8Ccontinue%EF%BC%9A"><span class="toc-number">4.8.</span> <span class="toc-text">break和continue：</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#break%E8%AF%AD%E5%8F%A5%EF%BC%9A"><span class="toc-number">4.8.1.</span> <span class="toc-text">break语句：</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#continue%E8%AF%AD%E5%8F%A5%EF%BC%9A"><span class="toc-number">4.8.2.</span> <span class="toc-text">continue语句：</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%85%E7%BD%AE%E5%AF%B9%E8%B1%A1%EF%BC%9A"><span class="toc-number">5.</span> <span class="toc-text">内置对象：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9F%BA%E6%9C%AC%E5%8C%85%E8%A3%85%E7%B1%BB%E5%9E%8B%EF%BC%9A"><span class="toc-number">5.1.</span> <span class="toc-text">基本包装类型：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#string%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%9A%84%E5%B8%B8%E8%A7%81%E6%96%B9%E6%B3%95%EF%BC%9A"><span class="toc-number">5.2.</span> <span class="toc-text">string字符串的常见方法：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#endsWith%E5%92%8CstartsWith%EF%BC%9A"><span class="toc-number">5.3.</span> <span class="toc-text">endsWith和startsWith：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96%E6%8C%87%E5%AE%9A%E4%BD%8D%E7%BD%AE%E5%AD%97%E7%AC%A6%E4%B8%B2-%EF%BC%88str-%E9%80%9A%E8%BF%87-%E6%93%8D%E4%BD%9C%E7%AC%A6%E8%BF%9B%E8%A1%8C%E8%AE%BF%E9%97%AE%EF%BC%89"><span class="toc-number">5.4.</span> <span class="toc-text">获取指定位置字符串:（str.通过.操作符进行访问）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%88%AA%E5%8F%96"><span class="toc-number">5.5.</span> <span class="toc-text">字符串截取:</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#slice-%E6%96%B9%E6%B3%95%EF%BC%9A-%E6%94%AF%E6%8C%81%E8%B4%9F%E6%95%B0"><span class="toc-number">5.5.1.</span> <span class="toc-text">slice()方法：(支持负数)</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#substring"><span class="toc-number">5.5.2.</span> <span class="toc-text">substring()</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#split-%E5%AD%97%E7%AC%A6%E4%B8%B2%E8%BD%AC%E6%8D%A2%E4%B8%BA%E6%95%B0%E7%BB%84%EF%BC%88%E5%BE%88%E9%87%8D%E8%A6%81%EF%BC%89"><span class="toc-number">5.6.</span> <span class="toc-text">split():字符串转换为数组（很重要）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#replace"><span class="toc-number">5.7.</span> <span class="toc-text">replace():</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#replaceAll-%E6%AF%94%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E7%AE%80%E5%8D%95%E4%B8%80%E4%BA%9B"><span class="toc-number">5.8.</span> <span class="toc-text">replaceAll();(比正则表达式简单一些)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#repeat-%EF%BC%9A"><span class="toc-number">5.9.</span> <span class="toc-text">repeat()：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%A7%E5%B0%8F%E5%86%99%E8%BD%AC%E6%8D%A2%EF%BC%9A"><span class="toc-number">5.10.</span> <span class="toc-text">大小写转换：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%87%A0%E4%B8%AA%E7%96%91%E6%83%91%E7%82%B9%E8%A7%A3%E7%AD%94%EF%BC%9A"><span class="toc-number">5.11.</span> <span class="toc-text">几个疑惑点解答：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%86%85%E7%BD%AE%E6%95%B0%E5%AD%A6%E5%87%BD%E6%95%B0%EF%BC%9A"><span class="toc-number">5.12.</span> <span class="toc-text">内置数学函数：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Date-%E5%AF%B9%E8%B1%A1%EF%BC%9A"><span class="toc-number">5.13.</span> <span class="toc-text">Date()对象：</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E7%BB%84%EF%BC%9A"><span class="toc-number">6.</span> <span class="toc-text">数组：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E7%BB%84%E8%A7%A3%E6%9E%84%EF%BC%9A"><span class="toc-number">6.1.</span> <span class="toc-text">数组解构：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E7%BB%84%E5%85%83%E7%B4%A0%E7%9A%84%E5%88%A0%E9%99%A4%E5%92%8C%E6%B7%BB%E5%8A%A0%EF%BC%9A"><span class="toc-number">6.2.</span> <span class="toc-text">数组元素的删除和添加：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B0%86%E4%BC%AA%E6%95%B0%E7%BB%84%E8%BD%AC%E6%8D%A2%E4%B8%BA%E7%9C%9F%E6%95%B0%E7%BB%84%EF%BC%9A"><span class="toc-number">6.3.</span> <span class="toc-text">将伪数组转换为真数组：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#indexOf-%E5%92%8C-lastIndexOf-%EF%BC%9A%E8%8E%B7%E5%8F%96%E5%85%83%E7%B4%A0%E7%9A%84%E7%B4%A2%E5%BC%95%EF%BC%9A"><span class="toc-number">6.4.</span> <span class="toc-text">indexOf() 和 lastIndexOf()：获取元素的索引：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#forEach-item-index-arr"><span class="toc-number">6.5.</span> <span class="toc-text">forEach(item,index,arr):</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#map%E9%9B%86%E5%90%88%EF%BC%9A"><span class="toc-number">6.6.</span> <span class="toc-text">map集合：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#filter%EF%BC%9A"><span class="toc-number">6.7.</span> <span class="toc-text">filter：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Splice"><span class="toc-number">6.8.</span> <span class="toc-text">Splice:</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%87%BD%E6%95%B0%EF%BC%9A"><span class="toc-number">7.</span> <span class="toc-text">函数：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BD%A2%E5%8F%82%E5%92%8C%E5%AE%9E%E5%8F%82%EF%BC%9A"><span class="toc-number">7.1.</span> <span class="toc-text">形参和实参：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AB%8B%E5%8D%B3%E6%89%A7%E8%A1%8C%E5%87%BD%E6%95%B0%EF%BC%9A"><span class="toc-number">7.2.</span> <span class="toc-text">立即执行函数：</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#this%E6%8C%87%E5%90%91%EF%BC%9A"><span class="toc-number">8.</span> <span class="toc-text">this指向：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#call"><span class="toc-number">8.1.</span> <span class="toc-text">call():</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#apply-%E6%96%B9%E6%B3%95"><span class="toc-number">8.2.</span> <span class="toc-text">apply() 方法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#bind-%E6%96%B9%E6%B3%95"><span class="toc-number">8.3.</span> <span class="toc-text">bind() 方法</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%97%AD%E5%8C%85%EF%BC%9A%EF%BC%88%E5%86%85%E9%83%A8%E5%87%BD%E6%95%B0-%E6%89%80%E5%BC%95%E7%94%A8%E7%9A%84%E5%A4%96%E9%83%A8%E5%8F%98%E9%87%8F%EF%BC%89"><span class="toc-number">9.</span> <span class="toc-text">闭包：（内部函数+所引用的外部变量）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B7%B1%E6%8B%B7%E8%B4%9D%E5%92%8C%E6%B5%85%E6%8B%B7%E8%B4%9D%EF%BC%9A"><span class="toc-number">10.</span> <span class="toc-text">深拷贝和浅拷贝：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B5%85%E6%8B%B7%E8%B4%9D%EF%BC%9A%EF%BC%88%E5%8F%AA%E8%B5%8B%E5%80%BC%E7%AC%AC%E4%B8%80%E5%B1%82%E5%B1%9E%E6%80%A7%EF%BC%8C%E5%A6%82%E6%9E%9C%E6%98%AF%E5%9F%BA%E6%9C%AC%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%EF%BC%8C%E6%98%AF%E5%80%BC%E4%BC%A0%E9%80%92%EF%BC%8C%E5%A6%82%E6%9E%9C%E6%98%AF%E5%BC%95%E7%94%A8%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%E5%B0%B1%E6%98%AF%E5%9D%80%E4%BC%A0%E9%80%92%EF%BC%8C%E5%8D%B3%E5%B0%B1%E6%98%AF%E5%86%85%E5%AD%98%E5%9C%B0%E5%9D%80%EF%BC%89"><span class="toc-number">10.1.</span> <span class="toc-text">浅拷贝：（只赋值第一层属性，如果是基本数据类型，是值传递，如果是引用数据类型就是址传递，即就是内存地址）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Object-assgin-%E6%96%B9%E6%B3%95%E7%94%A8%E7%9A%84%E6%9C%80%E5%A4%9A%EF%BC%9A"><span class="toc-number">10.2.</span> <span class="toc-text">Object.assgin() 方法用的最多：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B7%B1%E6%8B%B7%E8%B4%9D%EF%BC%9A"><span class="toc-number">10.3.</span> <span class="toc-text">深拷贝：</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#jQurey%EF%BC%9A"><span class="toc-number">11.</span> <span class="toc-text">jQurey：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#let-var-const"><span class="toc-number">12.</span> <span class="toc-text">let,var,const:</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9A%82%E6%97%B6%E6%80%A7%E6%AD%BB%E5%8C%BA%EF%BC%9A"><span class="toc-number">12.1.</span> <span class="toc-text">暂时性死区：</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%A3%E6%9E%84%E8%B5%8B%E5%80%BC"><span class="toc-number">13.</span> <span class="toc-text">解构赋值:</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E2%80%A6%E6%93%8D%E4%BD%9C%E7%AC%A6%EF%BC%9A"><span class="toc-number">14.</span> <span class="toc-text">…操作符：</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/%E5%B0%8F%E5%85%94%E9%B2%9C%E7%94%B5%E5%95%86/" title="小兔鲜电商">小兔鲜电商</a><time datetime="2026-02-12T11:12:17.000Z" title="发表于 2026-02-12 19:12:17">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/vue2-3/" title="vue2/3">vue2/3</a><time datetime="2026-02-12T11:10:46.000Z" title="发表于 2026-02-12 19:10:46">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/js/" title="js">js</a><time datetime="2026-02-12T11:07:14.000Z" title="发表于 2026-02-12 19:07:14">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/css%E8%BF%9B%E9%98%B6/" title="css基础">css基础</a><time datetime="2026-02-12T11:05:38.000Z" title="发表于 2026-02-12 19:05:38">2026-02-12</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/02/12/css%E5%9F%BA%E7%A1%80/" title="css基础">css基础</a><time datetime="2026-02-12T10:09:53.000Z" title="发表于 2026-02-12 18:09:53">2026-02-12</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By lianzhao</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
